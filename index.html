@@ -1,0 +1,3601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a92e43">
+<title>RePlate — Better Shared</title>
+
+<style>
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap");
+
+:root {
+  --red: #a92e43;
+  --deep-red: #83273a;
+  --cream: #fff3d9;
+  --yellow: #f3d589;
+  --ink: #74333e;
+  --muted: #997576;
+  --line: #e5d3c2;
+  --surface: #fff9ed;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button, a { touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: .55;
+}
+
+.container {
+  width: min(1180px, 88%);
+  margin: auto;
+}
+
+.skip {
+  position: fixed;
+  top: -70px;
+  left: 15px;
+  z-index: 200;
+  background: var(--cream);
+  padding: 12px;
+}
+
+.skip:focus { top: 10px; }
+
+/* HEADER */
+
+header {
+  background: var(--red);
+  color: var(--cream);
+  border-bottom: 1px solid #fff3d930;
+}
+
+.header-inner {
+  min-height: 86px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -1.7px;
+}
+
+.logo span { color: var(--yellow); }
+
+nav {
+  display: flex;
+  gap: 22px;
+  font-size: 11px;
+}
+
+nav a {
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+}
+
+nav a:hover { border-color: var(--yellow); }
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.language {
+  max-width: 125px;
+  border: 1px solid #fff3d960;
+  background: transparent;
+  color: var(--cream);
+  padding: 10px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.language option {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 0;
+  border-radius: 3px;
+  padding: 14px 21px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px #74333e20;
+}
+
+.button.red {
+  background: var(--red);
+  color: var(--cream);
+}
+
+.button.outline {
+  background: transparent;
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+
+/* HERO */
+
+.hero {
+  padding: 50px 0 28px;
+  background: var(--red);
+  color: var(--cream);
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 6%;
+  align-items: center;
+}
+
+.eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(60px, 7.5vw, 108px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -4px;
+  margin: 25px 0;
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 8px;
+  margin-bottom: -8px;
+}
+
+.title-line { display: block; }
+
+.title-line.emphasis {
+  color: var(--yellow);
+  font-style: italic;
+}
+
+.hero-description {
+  max-width: 330px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #fff3d9d9;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 23px;
+  margin-top: 28px;
+}
+
+.text-link {
+  font-size: 11px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #fff3d980;
+}
+
+.hero-note {
+  max-width: 360px;
+  color: #fff3d9ae;
+  font-size: 10px;
+  line-height: 1.9;
+  margin-top: 23px;
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 590px;
+  padding: 25px 25px 55px 10px;
+}
+
+.photo-frame {
+  position: relative;
+  height: 490px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 48% 48% 3px 3px;
+  background: #e4cdaa;
+  box-shadow: 0 22px 45px #74333e25;
+}
+
+.photo-frame::before {
+  content: "replate.";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--red);
+  font: 400 45px Georgia, serif;
+}
+
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid #fff3d975;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.photo-frame img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-number {
+  position: absolute;
+  top: 0;
+  right: 28px;
+  z-index: 4;
+  color: var(--yellow);
+  font: italic 70px Georgia, serif;
+  line-height: 1;
+}
+
+.photo-caption {
+  position: absolute;
+  bottom: 42px;
+  left: -15px;
+  z-index: 5;
+  width: 215px;
+  padding: 18px 20px;
+  transform: rotate(-5deg);
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 5px 7px 0 #74333e15;
+}
+
+.photo-caption small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.photo-caption strong {
+  display: block;
+  font: 400 22px/1.35 Georgia, serif;
+}
+
+.photo-preview {
+  position: absolute;
+  bottom: 5px;
+  right: 0;
+  width: 125px;
+  height: 125px;
+  overflow: hidden;
+  border: 7px solid var(--cream);
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 12px 25px #74333e30;
+  z-index: 6;
+}
+
+.photo-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid #fff3d930;
+  padding-top: 24px;
+  margin-top: 12px;
+}
+
+.slide-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.arrow {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #fff3d970;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cream);
+  font-size: 21px;
+}
+
+.arrow:hover { background: #fff3d91f; }
+
+.slide-count {
+  min-width: 55px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.slide-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.slide-dot {
+  width: 27px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: #fff3d950;
+  transition: width .3s;
+}
+
+.slide-dot.active {
+  width: 45px;
+  background: var(--yellow);
+}
+
+.hero-small {
+  max-width: 220px;
+  text-align: right;
+  color: #fff3d9b0;
+  font-size: 8px;
+  line-height: 1.8;
+}
+
+/* SOURCE STRIP */
+
+.source-strip {
+  background: var(--yellow);
+  padding: 20px 0;
+}
+
+.source-strip .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 13px 25px;
+  font-size: 11px;
+}
+
+/* GENERAL SECTIONS */
+
+.section { padding: 70px 0; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 25px;
+}
+
+.section-heading h2,
+.closing h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+}
+
+.section-heading h2 {
+  font-size: clamp(33px, 3.7vw, 51px);
+  margin: 15px 0 0;
+}
+
+.section-heading p {
+  max-width: 360px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* IMPACT */
+
+.impact {
+  background: #f8edda;
+  border-bottom: 1px solid var(--line);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.metric {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 24px;
+}
+
+.metric strong {
+  display: block;
+  font: 400 52px/1.2 Georgia, serif;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric span {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.9;
+  margin-top: 20px;
+}
+
+/* FOOD CARDS */
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 27px 0 24px;
+}
+
+.filter {
+  border: 1px solid #a92e4340;
+  background: transparent;
+  color: var(--ink);
+  padding: 10px 15px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.filter.active,
+.filter:hover {
+  background: var(--red);
+  color: var(--cream);
+  border-color: var(--red);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  animation: enter .45s both;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 28px #74333e12;
+}
+
+.card-image {
+  position: relative;
+  height: 215px;
+  overflow: hidden;
+  background: #e4cdaa;
+}
+
+.card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s;
+}
+
+.card:hover img { transform: scale(1.07); }
+
+.card-tag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 6px 9px;
+  background: var(--cream);
+  font-size: 9px;
+  max-width: calc(100% - 24px);
+  line-height: 1.6;
+}
+
+.card-body { padding: 20px; }
+
+.card h3 {
+  font: 400 23px/1.35 Georgia, serif;
+  margin: 0 0 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.card-meta {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.card-bottom small {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.card-button {
+  background: transparent;
+  border: 0;
+  color: var(--red);
+  padding: 8px 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 25px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* SAMPLE MAP */
+
+.map-section {
+  background: #f8edda;
+  border-block: 1px solid var(--line);
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 20px;
+}
+
+.map-panel {
+  border: 1px solid var(--line);
+  background: #fff8e9;
+}
+
+.map-toolbar {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.map-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.map-control {
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.map-toolbar small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.map-svg {
+  width: 100%;
+  height: 390px;
+  display: block;
+  overflow: hidden;
+}
+
+.map-grid {
+  fill: none;
+  stroke: #ddcdb7;
+  stroke-width: 1;
+}
+
+.map-road {
+  fill: none;
+  stroke: #f3d589;
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+
+.map-road-edge {
+  fill: none;
+  stroke: #debb76;
+  stroke-width: 17;
+  stroke-linecap: round;
+}
+
+.map-city {
+  font: 12px Arial, sans-serif;
+  fill: #89666b;
+}
+
+.map-pin {
+  cursor: pointer;
+}
+
+.map-pin .pin-circle {
+  fill: var(--red);
+  stroke: var(--cream);
+  stroke-width: 4;
+  transition: r .2s;
+}
+
+.map-pin:hover .pin-circle,
+.map-pin.selected .pin-circle {
+  stroke: var(--yellow);
+  stroke-width: 5;
+}
+
+.map-pin text {
+  font: 700 10px Arial, sans-serif;
+  fill: var(--cream);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.map-pin:focus-visible {
+  outline: none;
+}
+
+.map-pin:focus-visible .pin-circle {
+  stroke: var(--yellow);
+  stroke-width: 6;
+}
+
+.map-details {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 23px;
+}
+
+.map-details h3 {
+  font: 400 26px/1.35 Georgia, serif;
+  margin: 0 0 15px;
+}
+
+.map-details p,
+.map-details li {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.map-details ul {
+  padding-left: 18px;
+  margin: 15px 0;
+}
+
+.map-details .button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* RESCUE TRACKING */
+
+.tracker-filter {
+  max-width: 230px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.rescue-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 22px;
+  margin-top: 15px;
+  animation: enter .4s both;
+}
+
+.rescue-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.rescue-card h3 {
+  font: 400 23px/1.35 Georgia, serif;
+  margin: 0 0 8px;
+}
+
+.rescue-meta {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 0;
+}
+
+.status-badge {
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.status-badge.delivered {
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0;
+  margin: 25px 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.8;
+  opacity: .55;
+  padding: 0 4px;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.timeline li:first-child::before { left: 50%; }
+.timeline li:last-child::before { right: 50%; }
+
+.timeline-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  margin: 0 auto 8px;
+  font-size: 9px;
+}
+
+.timeline li.reached { opacity: 1; }
+
+.timeline li.reached .timeline-dot {
+  background: var(--red);
+  color: var(--cream);
+  border-color: var(--red);
+}
+
+.timeline li.current .timeline-dot {
+  box-shadow: 0 0 0 4px #a92e4312;
+}
+
+.rescue-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.rescue-bottom small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* HOW IT WORKS */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 35px;
+}
+
+.step {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+
+.step-number {
+  font: 400 26px Georgia, serif;
+  color: var(--red);
+}
+
+.step h3 {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 19px 0 12px;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* FOOTER */
+
+.closing {
+  background: var(--red);
+  color: var(--cream);
+  text-align: center;
+}
+
+.closing h2 {
+  font-size: clamp(43px, 6vw, 80px);
+  margin: 20px 0 30px;
+}
+
+.closing h2 em {
+  color: var(--yellow);
+  font-weight: 400;
+}
+
+footer {
+  padding: 25px 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+footer .logo {
+  color: var(--red);
+  font-size: 25px;
+}
+
+footer small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+.footer-controls {
+  display: flex;
+  gap: 18px;
+}
+
+.footer-button {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  padding: 7px 0;
+  font-size: 10px;
+}
+
+/* DIALOGS */
+
+dialog {
+  width: min(530px, 93vw);
+  max-height: 90dvh;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 25px 70px #74333e35;
+}
+
+dialog::backdrop {
+  background: #74333e99;
+  backdrop-filter: blur(5px);
+}
+
+dialog h2 {
+  font: 400 31px/1.35 Georgia, serif;
+  margin: 10px 0 14px;
+}
+
+dialog p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 13px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 25px;
+}
+
+label {
+  display: block;
+  margin-top: 16px;
+  font-size: 11px;
+}
+
+input,
+dialog select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #d9c5b7;
+  border-radius: 4px;
+  background: #fffaf1;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.submit {
+  width: 100%;
+  margin-top: 23px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 23px;
+  left: 50%;
+  z-index: 100;
+  max-width: 90vw;
+  padding: 15px 22px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 10px 30px #74333e25;
+  font-size: 12px;
+  line-height: 1.8;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+  transition: .3s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ANIMATIONS */
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(23px);
+  transition: opacity .7s, transform .7s;
+}
+
+.reveal-hidden.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.paused *,
+.paused *::before,
+.paused *::after {
+  animation-play-state: paused !important;
+  transition-duration: 0s !important;
+}
+
+.paused .reveal-hidden {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* LANGUAGE TYPOGRAPHY */
+
+html:not([lang="en"]) .hero h1 {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(36px, 4.5vw, 65px);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+html:not([lang="en"]) .section-heading h2,
+html:not([lang="en"]) .closing h2,
+html:not([lang="en"]) dialog h2 {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(28px, 3.4vw, 46px);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+html:not([lang="en"]) .photo-caption strong,
+html:not([lang="en"]) .card h3,
+html:not([lang="en"]) .rescue-card h3,
+html:not([lang="en"]) .map-details h3 {
+  font-family: system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* MOBILE */
+
+@media(max-width:1000px) {
+  nav { gap: 14px; }
+  .hero h1 { font-size: 85px; letter-spacing: -3px; }
+  .photo-frame { height: 440px; }
+  .hero-visual { min-height: 540px; }
+  .map-layout { grid-template-columns: 1fr; }
+  .card-image { height: 190px; }
+}
+
+@media(max-width:760px) {
+  .container { width: 88%; }
+
+  .header-inner {
+    min-height: 76px;
+    padding: 15px 0;
+    flex-wrap: wrap;
+  }
+
+  nav { display: none; }
+  .logo { font-size: 25px; }
+
+  .header-tools {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .header-tools .button {
+    padding: 11px 13px;
+    font-size: 10px;
+    gap: 10px;
+  }
+
+  .language {
+    max-width: 110px;
+    padding: 9px;
+    font-size: 10px;
+  }
+
+  .hero { padding-top: 32px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 12px; }
+  .hero h1 { font-size: 73px; letter-spacing: -3px; }
+  .hero-description { font-size: 12px; max-width: 360px; }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 500px;
+    min-height: 510px;
+    margin: auto;
+    padding: 18px 20px 55px 12px;
+  }
+
+  .photo-frame { height: 420px; }
+
+  .photo-number {
+    font-size: 57px;
+    right: 20px;
+  }
+
+  .photo-caption {
+    left: -4px;
+    width: 193px;
+    padding: 16px;
+  }
+
+  .photo-caption strong { font-size: 20px; }
+  .photo-preview { width: 112px; height: 112px; }
+  .hero-small { display: none; }
+  .section { padding: 52px 0; }
+  .section-heading { display: block; }
+  .section-heading h2 { font-size: 39px; }
+  .section-heading p { max-width: 100%; margin-top: 17px; }
+
+  .metrics,
+  .cards,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .metric {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .metric strong {
+    min-width: 95px;
+    margin: 0;
+    font-size: 43px;
+  }
+
+  .card-image { height: 260px; }
+  .map-svg { height: 330px; }
+  .rescue-top { flex-direction: column; gap: 10px; }
+  .rescue-bottom { align-items: flex-start; flex-direction: column; }
+  .timeline li { font-size: 9px; }
+  .closing h2 { font-size: 53px; }
+  footer small { width: 100%; order: 3; }
+
+  html:not([lang="en"]) .hero h1 {
+    font-size: 42px;
+  }
+}
+
+@media(max-width:380px) {
+  .hero h1 { font-size: 64px; }
+  .photo-frame { height: 370px; }
+  .hero-visual { min-height: 465px; }
+  .photo-caption { width: 175px; }
+  .photo-caption strong { font-size: 18px; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+
+  *,*::before,*::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+
+<header>
+  <div class="container header-inner">
+    <a class="logo" href="#" aria-label="RePlate home">
+      replate<span>.</span>
+    </a>
+
+    <nav aria-label="Navigation">
+      <a href="#food" data-t="navFood">Find food</a>
+      <a href="#rescue-map" data-t="navMap">Rescue map</a>
+      <a href="#tracking" data-t="navTrack">Tracking</a>
+    </nav>
+
+    <div class="header-tools">
+      <select id="language" class="language" aria-label="Choose language">
+        <option value="en">English</option>
+        <option value="te">తెలుగు</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ta">தமிழ்</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="ml">മലയാളം</option>
+      </select>
+
+      <button class="button" type="button" data-donate>
+        <span data-t="share">Share food</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow" data-t="heroKicker">
+          A LITTLE EXTRA GOES A LONG WAY.
+        </div>
+
+        <h1>
+          <span class="line-mask">
+            <span class="title-line" id="titleOne">Good food.</span>
+          </span>
+          <span class="line-mask">
+            <span class="title-line emphasis" id="titleTwo">Better shared.</span>
+          </span>
+        </h1>
+
+        <p class="hero-description" id="heroDescription">
+          Extra food from homes, celebrations, and kitchens.
+          One more table to reach.
+        </p>
+
+        <div class="hero-actions">
+          <button class="button" type="button" data-donate>
+            <span data-t="shareSurplus">Share surplus food</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+
+          <a class="text-link" href="#food" data-t="browse">
+            Explore the table
+          </a>
+        </div>
+
+        <p class="hero-note" data-t="demoNote">
+          Interactive prototype. Sample listings only.
+          No real donors are contacted or pickups arranged.
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="photo-frame" id="photoFrame">
+          <img
+            id="heroImage"
+            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1000&q=85&fit=crop"
+            alt="A freshly prepared vegetable meal"
+            fetchpriority="high">
+        </div>
+
+        <span class="photo-number" id="photoNumber" aria-hidden="true">01</span>
+
+        <div class="photo-caption">
+          <small data-t="photoKicker">SOMETHING WORTH SHARING</small>
+          <strong id="photoCaption">A little extra goodness.</strong>
+        </div>
+
+        <div class="photo-preview" aria-hidden="true">
+          <img
+            id="previewImage"
+            src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80&fit=crop"
+            alt="">
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="slide-controls">
+        <button class="arrow" id="previousSlide" type="button" aria-label="Previous photo">←</button>
+        <span class="slide-count" id="slideCount">01 / 03</span>
+        <button class="arrow" id="nextSlide" type="button" aria-label="Next photo">→</button>
+      </div>
+
+      <div class="slide-dots" id="slideDots" role="group" aria-label="Choose a photo"></div>
+
+      <span class="hero-small" data-t="photoNote">
+        REAL PHOTOS · FICTIONAL LISTINGS
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="source-strip">
+  <div class="container">
+    <span data-t="home">Home kitchens</span>
+    <span aria-hidden="true">·</span>
+    <span data-t="event">Weddings & celebrations</span>
+    <span aria-hidden="true">·</span>
+    <span data-t="restaurant">Restaurants</span>
+    <span aria-hidden="true">·</span>
+    <span data-t="hostel">Hostels & canteens</span>
+  </div>
+</section>
+
+<!-- IMPACT DASHBOARD -->
+<section class="section impact" id="impact">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <div>
+        <div class="eyebrow" data-t="impactKicker">YOUR DEMO ACTIVITY</div>
+        <h2 data-t="impactTitle">Every delivered plate counts.</h2>
+      </div>
+      <p data-t="impactDescription">
+        Meals are counted only after their rescue is marked Delivered.
+      </p>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <strong id="mealsRescued">0</strong>
+        <span data-t="mealsRescued">Meals rescued</span>
+      </div>
+
+      <div class="metric">
+        <strong id="foodSaved">0.0</strong>
+        <span data-t="foodSaved">Estimated food saved (kg)</span>
+      </div>
+
+      <div class="metric">
+        <strong id="donationsListed">4</strong>
+        <span data-t="donationsListed">Donations listed</span>
+      </div>
+    </div>
+
+    <p class="note" data-t="impactNote">
+      Food saved is estimated at 0.4 kg per delivered portion.
+      It is not a measured weight. Donation totals include sample listings.
+    </p>
+  </div>
+</section>
+
+<!-- FOOD LISTINGS -->
+<section class="section" id="food">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <div>
+        <div class="eyebrow" data-t="tableKicker">THE COMMUNITY TABLE</div>
+        <h2 data-t="tableTitle">Find something to share.</h2>
+      </div>
+
+      <p data-t="tableDescription">
+        Browse sample meals or add your own.
+        Large donations can be reserved in smaller quantities.
+      </p>
+    </div>
+
+    <div class="filter-row" id="foodFilters" role="group" aria-label="Filter food sources">
+      <button class="filter active" type="button" data-filter="all" aria-pressed="true" data-t="all">
+        All meals
+      </button>
+      <button class="filter" type="button" data-filter="home" aria-pressed="false" data-t="home">
+        Home kitchens
+      </button>
+      <button class="filter" type="button" data-filter="event" aria-pressed="false" data-t="event">
+        Weddings & celebrations
+      </button>
+      <button class="filter" type="button" data-filter="restaurant" aria-pressed="false" data-t="restaurant">
+        Restaurants
+      </button>
+      <button class="filter" type="button" data-filter="hostel" aria-pressed="false" data-t="hostel">
+        Hostels & canteens
+      </button>
+    </div>
+
+    <div class="cards" id="foodCards">
+      <p class="empty">Loading sample meals…</p>
+    </div>
+
+    <p class="note" data-t="foodNote">
+      Photos are illustrative. Listings, ingredients, and locations are fictional.
+      Custom food details stay in the language you enter.
+    </p>
+  </div>
+</section>
+
+<!-- INTERACTIVE SAMPLE MAP -->
+<section class="section map-section" id="rescue-map">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <div>
+        <div class="eyebrow" data-t="mapKicker">SAMPLE DONATION LOCATIONS</div>
+        <h2 data-t="mapTitle">Explore the rescue map.</h2>
+      </div>
+
+      <p data-t="mapDescription">
+        Click a pin to inspect a donation.
+        This is an illustrative diagram, not a street map or GPS service.
+      </p>
+    </div>
+
+    <div class="map-layout">
+      <div class="map-panel">
+        <div class="map-toolbar">
+          <small data-t="mapSample">Fictional sample locations</small>
+
+          <div class="map-controls">
+            <button class="map-control" type="button" id="zoomOut" aria-label="Zoom out">−</button>
+            <button class="map-control" type="button" id="zoomIn" aria-label="Zoom in">+</button>
+            <button class="map-control" type="button" id="panLeft" aria-label="Pan left">←</button>
+            <button class="map-control" type="button" id="panRight" aria-label="Pan right">→</button>
+            <button class="map-control" type="button" id="resetMap" aria-label="Reset map">↺</button>
+          </div>
+        </div>
+
+        <svg
+          class="map-svg"
+          id="mapSvg"
+          viewBox="0 0 640 390"
+          role="group"
+          aria-label="Interactive sample donation diagram">
+
+          <defs>
+            <pattern id="mapPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M40 0H0V40" class="map-grid"></path>
+            </pattern>
+          </defs>
+
+          <rect width="640" height="390" fill="#fff8e9"></rect>
+
+          <g id="mapGroup">
+            <rect x="-700" y="-500" width="2100" height="1400" fill="url(#mapPattern)"></rect>
+
+            <path
+              d="M50 320C170 260 160 100 310 170S470 300 600 80"
+              class="map-road-edge"></path>
+            <path
+              d="M50 320C170 260 160 100 310 170S470 300 600 80"
+              class="map-road"></path>
+
+            <path
+              d="M80 95C180 140 270 350 500 330"
+              class="map-road-edge"></path>
+            <path
+              d="M80 95C180 140 270 350 500 330"
+              class="map-road"></path>
+
+            <text class="map-city" x="80" y="70">Rajamahendravaram</text>
+            <text class="map-city" x="380" y="355">Kakinada</text>
+            <text class="map-city" x="440" y="45">Visakhapatnam</text>
+
+            <g id="mapPins"></g>
+          </g>
+        </svg>
+      </div>
+
+      <aside class="map-details" id="mapDetails">
+        <h3>Select a donation</h3>
+        <p>Click a numbered pin.</p>
+      </aside>
+    </div>
+
+    <p class="note" data-t="mapNote">
+      The arrangement is schematic. Pins do not identify real donors or addresses.
+      Your device location is not requested.
+    </p>
+  </div>
+</section>
+
+<!-- RESCUE TRACKING -->
+<section class="section" id="tracking">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <div>
+        <div class="eyebrow" data-t="trackingKicker">FOLLOW EACH RESCUE</div>
+        <h2 data-t="trackingTitle">From listed to delivered.</h2>
+      </div>
+
+      <p data-t="trackingDescription">
+        Each reserved quantity has its own journey.
+        Advance it one stage at a time.
+      </p>
+    </div>
+
+    <select class="tracker-filter" id="trackingFilter" aria-label="Filter rescue stages">
+      <option value="all" data-t="allStages">All stages</option>
+      <option value="0" data-t="listed">Listed</option>
+      <option value="1" data-t="reserved">Reserved</option>
+      <option value="2" data-t="collected">Collected</option>
+      <option value="3" data-t="delivered">Delivered</option>
+    </select>
+
+    <div id="trackingCards"></div>
+
+    <p class="note" data-t="trackingNote">
+      Status buttons simulate a rescue.
+      They do not verify a real collection or delivery.
+    </p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <div>
+        <div class="eyebrow" data-t="howKicker">A SIMPLE HANDOFF</div>
+        <h2 data-t="howTitle">Share the details. Share the food.</h2>
+      </div>
+    </div>
+
+    <div class="steps">
+      <article class="step" data-reveal>
+        <span class="step-number">01</span>
+        <h3 data-t="stepOne">List the extra food.</h3>
+        <p data-t="stepOneText">
+          Add the meal, quantity, source, ingredients, and sample area.
+        </p>
+      </article>
+
+      <article class="step" data-reveal>
+        <span class="step-number">02</span>
+        <h3 data-t="stepTwo">Reserve a quantity.</h3>
+        <p data-t="stepTwoText">
+          Choose the portions your group can collect.
+          Leave the rest available for others.
+        </p>
+      </article>
+
+      <article class="step" data-reveal>
+        <span class="step-number">03</span>
+        <h3 data-t="stepThree">Track the handoff.</h3>
+        <p data-t="stepThreeText">
+          Move the demo rescue from Reserved to Collected, then Delivered.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section closing">
+  <div class="container">
+    <div class="eyebrow" data-t="closingKicker">GOOD FOOD DESERVES ANOTHER CHAPTER.</div>
+
+    <h2>
+      <span data-t="closingOne">A little extra.</span><br>
+      <em data-t="closingTwo">A lot to share.</em>
+    </h2>
+
+    <button class="button" type="button" data-donate>
+      <span data-t="shareSurplus">Share surplus food</span>
+      <span aria-hidden="true">↗</span>
+    </button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <a class="logo" href="#">replate.</a>
+
+    <small data-t="footer">
+      Student project prototype · Sample data · Photos: Unsplash
+    </small>
+
+    <div class="footer-controls">
+      <button class="footer-button" type="button" id="motionButton" aria-pressed="false">
+        Pause animations
+      </button>
+
+      <button class="footer-button" type="button" id="resetDemo" data-t="reset">
+        Reset demo
+      </button>
+    </div>
+  </div>
+</footer>
+
+<!-- DONATION FORM -->
+<dialog id="donateDialog" aria-labelledby="donateTitle">
+  <button class="close" type="button" data-close aria-label="Close">×</button>
+
+  <h2 id="donateTitle" data-t="formTitle">Share a little extra.</h2>
+
+  <p data-t="formNote">
+    Use fictional details. Do not enter private contact information.
+    Your own food names and ingredients stay as entered.
+  </p>
+
+  <form id="donationForm">
+    <label>
+      <span data-t="mealName">Meal name</span>
+      <input name="title" type="text" required maxlength="70" autocomplete="off">
+    </label>
+
+    <div class="form-row">
+      <label>
+        <span data-t="portionsLabel">Portions</span>
+        <input name="portions" type="number" min="1" max="2000" value="20" required>
+      </label>
+
+      <label>
+        <span data-t="sourceLabel">Food source</span>
+        <select name="source">
+          <option value="home" data-t="home">Home kitchen</option>
+          <option value="event" data-t="event">Wedding / celebration</option>
+          <option value="restaurant" data-t="restaurant">Restaurant</option>
+          <option value="hostel" data-t="hostel">Hostel / canteen</option>
+        </select>
+      </label>
+    </div>
+
+    <label>
+      <span data-t="cityLabel">Sample city</span>
+      <select name="city">
+        <option value="Kakinada">Kakinada</option>
+        <option value="Rajamahendravaram">Rajamahendravaram</option>
+        <option value="Visakhapatnam">Visakhapatnam</option>
+      </select>
+    </label>
+
+    <label>
+      <span data-t="ingredientsLabel">Ingredients and allergens</span>
+      <input name="ingredients" type="text" required maxlength="180" autocomplete="off">
+    </label>
+
+    <button class="button red submit" type="submit">
+      <span data-t="addListing">Add sample listing</span>
+      <span aria-hidden="true">↗</span>
+    </button>
+  </form>
+</dialog>
+
+<!-- RESERVATION FORM -->
+<dialog id="reserveDialog" aria-labelledby="reserveTitle">
+  <button class="close" type="button" data-close aria-label="Close">×</button>
+
+  <h2 id="reserveTitle"></h2>
+  <p id="reserveIngredients"></p>
+  <p id="reserveAvailable"></p>
+
+  <form id="reservationForm">
+    <label>
+      <span data-t="reserveQuantity">Portions to reserve</span>
+      <input id="quantityInput" name="quantity" type="number" min="1" required>
+    </label>
+
+    <p data-t="reserveNote">
+      This reserves a sample quantity in your browser only.
+      No real pickup is arranged.
+    </p>
+
+    <button class="button red submit" type="submit" data-t="reserveAction">
+      Reserve sample portions
+    </button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="padding:20px;text-align:center;">
+    Enable JavaScript to use the forms, languages, sample map, and rescue tracker.
+  </p>
+</noscript>
+
+<script>
+"use strict";
+
+/*
+  Translation order:
+  English, Telugu, Hindi, Tamil, Kannada, Malayalam.
+*/
+
+const LANGUAGES = ["en", "te", "hi", "ta", "kn", "ml"];
+
+const TEXT = {
+  skip: [
+    "Skip to content", "విషయానికి వెళ్లండి", "मुख्य सामग्री पर जाएँ",
+    "உள்ளடக்கத்திற்குச் செல்லவும்", "ವಿಷಯಕ್ಕೆ ಹೋಗಿ", "ഉള്ളടക്കത്തിലേക്ക് പോകുക"
+  ],
+
+  navFood: [
+    "Find food", "ఆహారం చూడండి", "भोजन खोजें",
+    "உணவைத் தேடுங்கள்", "ಆಹಾರ ಹುಡುಕಿ", "ഭക്ഷണം കണ്ടെത്തുക"
+  ],
+
+  navMap: [
+    "Rescue map", "రెస్క్యూ మ్యాప్", "बचाव मानचित्र",
+    "மீட்பு வரைபடம்", "ರಕ್ಷಣಾ ನಕ್ಷೆ", "രക്ഷാ ഭൂപടം"
+  ],
+
+  navTrack: [
+    "Tracking", "ట్రాకింగ్", "ट्रैकिंग",
+    "கண்காணிப்பு", "ಟ್ರ್ಯಾಕಿಂಗ್", "ട്രാക്കിംഗ്"
+  ],
+
+  share: [
+    "Share food", "ఆహారం పంచండి", "खाना बाँटें",
+    "உணவைப் பகிருங்கள்", "ಆಹಾರ ಹಂಚಿಕೊಳ್ಳಿ", "ഭക്ഷണം പങ്കിടുക"
+  ],
+
+  shareSurplus: [
+    "Share surplus food", "అదనపు ఆహారం పంచండి", "अतिरिक्त खाना बाँटें",
+    "கூடுதல் உணவைப் பகிருங்கள்", "ಹೆಚ್ಚುವರಿ ಆಹಾರ ಹಂಚಿಕೊಳ್ಳಿ", "അധിക ഭക്ഷണം പങ്കിടുക"
+  ],
+
+  heroKicker: [
+    "A LITTLE EXTRA GOES A LONG WAY.",
+    "కొంచెం అదనంతో ఎంతో మేలు.",
+    "थोड़ा अतिरिक्त बहुत काम आ सकता है।",
+    "சிறிது கூடுதல் உணவு பலருக்கு உதவும்.",
+    "ಸ್ವಲ್ಪ ಹೆಚ್ಚುವರಿ ಆಹಾರ ಬಹಳ ಸಹಾಯ ಮಾಡಬಹುದು.",
+    "അൽപ്പം അധികം ഭക്ഷണം ഏറെ സഹായിക്കും."
+  ],
+
+  browse: [
+    "Explore the table", "భోజనాలు చూడండి", "भोजन देखें",
+    "உணவுகளைப் பாருங்கள்", "ಆಹಾರಗಳನ್ನು ನೋಡಿ", "ഭക്ഷണങ്ങൾ കാണുക"
+  ],
+
+  demoNote: [
+    "Interactive prototype. Sample listings only. No real donors are contacted or pickups arranged.",
+    "ఇది నమూనా మాత్రమే. నిజమైన దాతలను సంప్రదించడం లేదా పికప్ ఏర్పాటు జరగదు.",
+    "यह केवल नमूना है। किसी असली दाता से संपर्क या पिकअप की व्यवस्था नहीं होती।",
+    "இது மாதிரி மட்டுமே. உண்மையான வழங்குநரைத் தொடர்புகொள்ளவோ சேகரிப்பை ஏற்பாடு செய்யவோ இல்லை.",
+    "ಇದು ಮಾದರಿ ಮಾತ್ರ. ನೈಜ ದಾನಿಗಳನ್ನು ಸಂಪರ್ಕಿಸುವುದಿಲ್ಲ ಅಥವಾ ಸಂಗ್ರಹಣೆ ಏರ್ಪಡಿಸುವುದಿಲ್ಲ.",
+    "ഇത് മാതൃക മാത്രമാണ്. യഥാർത്ഥ ദാതാക്കളെ ബന്ധപ്പെടുകയോ ശേഖരണം ക്രമീകരിക്കുകയോ ചെയ്യില്ല."
+  ],
+
+  photoKicker: [
+    "SOMETHING WORTH SHARING", "పంచుకోవడానికి విలువైనది", "बाँटने लायक कुछ अच्छा",
+    "பகிரத் தகுந்த ஒன்று", "ಹಂಚಿಕೊಳ್ಳಲು ಯೋಗ್ಯವಾದದ್ದು", "പങ്കിടാൻ മൂല്യമുള്ളത്"
+  ],
+
+  photoNote: [
+    "REAL PHOTOS · FICTIONAL LISTINGS", "నిజమైన ఫోటోలు · కల్పిత వివరాలు",
+    "असली तस्वीरें · काल्पनिक विवरण", "உண்மையான படங்கள் · கற்பனைப் பட்டியல்கள்",
+    "ನೈಜ ಚಿತ್ರಗಳು · ಕಾಲ್ಪನಿಕ ಪಟ್ಟಿಗಳು", "യഥാർത്ഥ ചിത്രങ്ങൾ · സാങ്കൽപ്പിക പട്ടികകൾ"
+  ],
+
+  home: [
+    "Home kitchens", "ఇంటి వంట", "घर का खाना",
+    "வீட்டுச் சமையல்", "ಮನೆಯ ಅಡುಗೆ", "വീട്ടിലെ അടുക്കള"
+  ],
+
+  event: [
+    "Weddings & celebrations", "వివాహాలు, వేడుకలు", "शादियाँ और समारोह",
+    "திருமணங்கள் மற்றும் கொண்டாட்டங்கள்", "ಮದುವೆಗಳು ಮತ್ತು ಸಮಾರಂಭಗಳು", "വിവാഹങ്ങളും ആഘോഷങ്ങളും"
+  ],
+
+  restaurant: [
+    "Restaurants", "రెస్టారెంట్లు", "रेस्तराँ",
+    "உணவகங்கள்", "ರೆಸ್ಟೋರೆಂಟ್‌ಗಳು", "റെസ്റ്റോറന്റുകൾ"
+  ],
+
+  hostel: [
+    "Hostels & canteens", "హాస్టళ్లు, క్యాంటీన్లు", "हॉस्टल और कैंटीन",
+    "விடுதிகள் மற்றும் சிற்றுண்டிச்சாலைகள்", "ವಸತಿನಿಲಯಗಳು ಮತ್ತು ಕ್ಯಾಂಟೀನ್‌ಗಳು", "ഹോസ്റ്റലുകളും കാന്റീനുകളും"
+  ],
+
+  impactKicker: [
+    "YOUR DEMO ACTIVITY", "మీ నమూనా కార్యకలాపాలు", "आपकी नमूना गतिविधि",
+    "உங்கள் மாதிரி செயல்பாடு", "ನಿಮ್ಮ ಮಾದರಿ ಚಟುವಟಿಕೆ", "നിങ്ങളുടെ മാതൃകാ പ്രവർത്തനം"
+  ],
+
+  impactTitle: [
+    "Every delivered plate counts.",
+    "అందించిన ప్రతి భోజనం లెక్కలోకి వస్తుంది.",
+    "पहुँचाई गई हर थाली मायने रखती है।",
+    "வழங்கப்பட்ட ஒவ்வொரு உணவும் முக்கியம்.",
+    "ತಲುಪಿಸಿದ ಪ್ರತಿಯೊಂದು ಊಟವೂ ಮುಖ್ಯ.",
+    "വിതരണം ചെയ്ത ഓരോ ഭക്ഷണവും പ്രധാനമാണ്."
+  ],
+
+  impactDescription: [
+    "Meals are counted only after their rescue is marked Delivered.",
+    "అందించినట్లు గుర్తించిన తర్వాతే భోజనాలను లెక్కిస్తాం.",
+    "केवल Delivered चिह्नित होने के बाद भोजन गिना जाता है।",
+    "வழங்கப்பட்டதாகக் குறித்த பின்னரே உணவு கணக்கிடப்படும்.",
+    "ತಲುಪಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿದ ನಂತರವೇ ಊಟಗಳನ್ನು ಎಣಿಸಲಾಗುತ್ತದೆ.",
+    "വിതരണം ചെയ്തതായി അടയാളപ്പെടുത്തിയ ശേഷമേ ഭക്ഷണം കണക്കാക്കൂ."
+  ],
+
+  mealsRescued: [
+    "Meals rescued", "రక్షించిన భోజనాలు", "बचाए गए भोजन",
+    "மீட்கப்பட்ட உணவுகள்", "ರಕ್ಷಿಸಿದ ಊಟಗಳು", "രക്ഷിച്ച ഭക്ഷണങ്ങൾ"
+  ],
+
+  foodSaved: [
+    "Estimated food saved (kg)", "అంచనా ఆహార ఆదా (కిలోలు)", "अनुमानित बचा भोजन (किग्रा)",
+    "மதிப்பிடப்பட்ட உணவு சேமிப்பு (கிலோ)", "ಅಂದಾಜು ಉಳಿಸಿದ ಆಹಾರ (ಕೆಜಿ)", "കണക്കാക്കിയ ഭക്ഷണ ലാഭം (കിലോ)"
+  ],
+
+  donationsListed: [
+    "Donations listed", "జాబితాలోని విరాళాలు", "सूचीबद्ध दान",
+    "பட்டியலிடப்பட்ட நன்கொடைகள்", "ಪಟ್ಟಿಮಾಡಿದ ದಾನಗಳು", "പട്ടികപ്പെടുത്തിയ സംഭാവനകൾ"
+  ],
+
+  impactNote: [
+    "Food saved is estimated at 0.4 kg per delivered portion. It is not a measured weight. Donation totals include sample listings.",
+    "ఒక్క అందించిన భాగానికి 0.4 కిలోలుగా అంచనా వేస్తాం. ఇది కొలిచిన బరువు కాదు. లెక్కలో నమూనా విరాళాలు కూడా ఉంటాయి.",
+    "प्रति पहुँचाए गए हिस्से के लिए 0.4 किग्रा का अनुमान है। यह मापा गया वजन नहीं है। नमूना दान भी गिने जाते हैं।",
+    "வழங்கப்பட்ட ஒரு பங்கிற்கு 0.4 கிலோ என மதிப்பிடப்படுகிறது. இது அளந்த எடை அல்ல. மாதிரிப் பட்டியல்களும் கணக்கில் அடங்கும்.",
+    "ತಲುಪಿಸಿದ ಪ್ರತಿ ಭಾಗಕ್ಕೆ 0.4 ಕೆಜಿ ಎಂದು ಅಂದಾಜಿಸಲಾಗಿದೆ. ಇದು ಅಳತೆ ಮಾಡಿದ ತೂಕವಲ್ಲ. ಮಾದರಿ ದಾನಗಳೂ ಸೇರಿವೆ.",
+    "വിതരണം ചെയ്ത ഒരു ഭാഗത്തിന് 0.4 കിലോ എന്നാണ് കണക്ക്. ഇത് തൂക്കിയ അളവല്ല. മാതൃകാ സംഭാവനകളും ഉൾപ്പെടുന്നു."
+  ],
+
+  tableKicker: [
+    "THE COMMUNITY TABLE", "మన భోజన బల్ల", "हमारी साझा मेज़",
+    "நமது பகிர்வு மேசை", "ನಮ್ಮ ಸಮುದಾಯದ ಊಟದ ಮೇಜು", "നമ്മുടെ പങ്കിടൽ മേശ"
+  ],
+
+  tableTitle: [
+    "Find something to share.", "పంచుకోవడానికి ఆహారం చూడండి.", "बाँटने के लिए भोजन देखें।",
+    "பகிர்வதற்கான உணவைக் கண்டறியுங்கள்.", "ಹಂಚಿಕೊಳ್ಳಲು ಆಹಾರ ಹುಡುಕಿ.", "പങ്കിടാനുള്ള ഭക്ഷണം കണ്ടെത്തുക."
+  ],
+
+  tableDescription: [
+    "Browse sample meals or add your own. Large donations can be reserved in smaller quantities.",
+    "నమూనా భోజనాలు చూడండి లేదా కొత్తది జోడించండి. ఎక్కువ ఆహారాన్ని చిన్న భాగాలుగా ఎంచుకోవచ్చు.",
+    "नमूना भोजन देखें या अपनी सूची जोड़ें। बड़ी मात्रा में से छोटे हिस्से चुन सकते हैं।",
+    "மாதிரி உணவுகளைப் பாருங்கள் அல்லது புதியதைச் சேருங்கள். அதிக உணவில் சிறிய அளவுகளைத் தேர்ந்தெடுக்கலாம்.",
+    "ಮಾದರಿ ಊಟಗಳನ್ನು ನೋಡಿ ಅಥವಾ ಹೊಸದನ್ನು ಸೇರಿಸಿ. ಹೆಚ್ಚಿನ ಆಹಾರದಿಂದ ಸಣ್ಣ ಪ್ರಮಾಣಗಳನ್ನು ಕಾಯ್ದಿರಿಸಬಹುದು.",
+    "മാതൃകാ ഭക്ഷണം കാണുക അല്ലെങ്കിൽ പുതിയൊന്ന് ചേർക്കുക. വലിയ അളവിൽ നിന്ന് ചെറിയ ഭാഗങ്ങൾ തിരഞ്ഞെടുക്കാം."
+  ],
+
+  all: [
+    "All meals", "అన్ని భోజనాలు", "सभी भोजन",
+    "அனைத்து உணவுகள்", "ಎಲ್ಲಾ ಊಟಗಳು", "എല്ലാ ഭക്ഷണങ്ങളും"
+  ],
+
+  foodNote: [
+    "Photos are illustrative. Listings, ingredients, and locations are fictional. Custom food details stay in the language you enter.",
+    "ఫోటోలు ఉదాహరణలు. వివరాలు, పదార్థాలు, స్థలాలు కల్పితం. మీ ఆహార వివరాలు మీరు ఇచ్చిన భాషలోనే ఉంటాయి.",
+    "तस्वीरें उदाहरण हैं। विवरण, सामग्री और स्थान काल्पनिक हैं। आपके लिखे भोजन विवरण उसी भाषा में रहते हैं।",
+    "படங்கள் எடுத்துக்காட்டுகள். பட்டியல்கள், பொருட்கள், இடங்கள் கற்பனையானவை. உங்கள் உணவு விவரங்கள் நீங்கள் எழுதும் மொழியிலேயே இருக்கும்.",
+    "ಚಿತ್ರಗಳು ಉದಾಹರಣೆಗಳು. ಪಟ್ಟಿಗಳು, ಪದಾರ್ಥಗಳು ಮತ್ತು ಸ್ಥಳಗಳು ಕಾಲ್ಪನಿಕ. ನಿಮ್ಮ ಆಹಾರ ವಿವರಗಳು ನೀವು ಬರೆದ ಭಾಷೆಯಲ್ಲೇ ಇರುತ್ತವೆ.",
+    "ചിത്രങ്ങൾ ഉദാഹരണങ്ങളാണ്. പട്ടികകളും ചേരുവകളും സ്ഥലങ്ങളും സാങ്കൽപ്പികമാണ്. നിങ്ങളുടെ ഭക്ഷണ വിവരങ്ങൾ നൽകിയ ഭാഷയിൽ തുടരും."
+  ],
+
+  mapKicker: [
+    "SAMPLE DONATION LOCATIONS", "నమూనా విరాళ స్థలాలు", "नमूना दान स्थान",
+    "மாதிரி நன்கொடை இடங்கள்", "ಮಾದರಿ ದಾನ ಸ್ಥಳಗಳು", "മാതൃകാ സംഭാവനാ ഇടങ്ങൾ"
+  ],
+
+  mapTitle: [
+    "Explore the rescue map.", "రెస్క్యూ మ్యాప్ చూడండి.", "बचाव मानचित्र देखें।",
+    "மீட்பு வரைபடத்தைப் பாருங்கள்.", "ರಕ್ಷಣಾ ನಕ್ಷೆ ನೋಡಿ.", "രക്ഷാ ഭൂപടം കാണുക."
+  ],
+
+  mapDescription: [
+    "Click a pin to inspect a donation. This is an illustrative diagram, not a street map or GPS service.",
+    "విరాళ వివరాలకు పిన్ నొక్కండి. ఇది నమూనా చిత్రం మాత్రమే; వీధి మ్యాప్ లేదా GPS సేవ కాదు.",
+    "दान देखने के लिए स्थान पर क्लिक करें। यह उदाहरण चित्र है, सड़क मानचित्र या GPS सेवा नहीं।",
+    "நன்கொடையைப் பார்க்க ஒரு குறியை அழுத்துங்கள். இது எடுத்துக்காட்டு வரைபடம்; தெரு வரைபடமோ GPS சேவையோ அல்ல.",
+    "ದಾನ ನೋಡಲು ಗುರುತನ್ನು ಒತ್ತಿ. ಇದು ಉದಾಹರಣೆ ಚಿತ್ರ; ರಸ್ತೆ ನಕ್ಷೆ ಅಥವಾ GPS ಸೇವೆಯಲ್ಲ.",
+    "സംഭാവന കാണാൻ ഒരു അടയാളം അമർത്തുക. ഇത് ഉദാഹരണ ചിത്രമാണ്; തെരുവ് ഭൂപടമോ GPS സേവനമോ അല്ല."
+  ],
+
+  mapSample: [
+    "Fictional sample locations", "కల్పిత నమూనా స్థలాలు", "काल्पनिक नमूना स्थान",
+    "கற்பனை மாதிரி இடங்கள்", "ಕಾಲ್ಪನಿಕ ಮಾದರಿ ಸ್ಥಳಗಳು", "സാങ്കൽപ്പിക മാതൃകാ ഇടങ്ങൾ"
+  ],
+
+  mapNote: [
+    "The arrangement is schematic. Pins do not identify real donors or addresses. Your device location is not requested.",
+    "ఇది నమూనా అమరిక. పిన్లు నిజమైన దాతలు లేదా చిరునామాలను సూచించవు. మీ పరికర స్థానం అడగము.",
+    "यह प्रतीकात्मक व्यवस्था है। स्थान असली दाता या पते नहीं दिखाते। आपके डिवाइस की लोकेशन नहीं माँगी जाती।",
+    "இது விளக்க அமைப்பு. குறிகள் உண்மையான வழங்குநர்களையோ முகவரிகளையோ காட்டாது. உங்கள் சாதன இருப்பிடம் கேட்கப்படாது.",
+    "ಇದು ಸಾಂಕೇತಿಕ ವಿನ್ಯಾಸ. ಗುರುತುಗಳು ನೈಜ ದಾನಿ ಅಥವಾ ವಿಳಾಸಗಳನ್ನು ಸೂಚಿಸುವುದಿಲ್ಲ. ಸಾಧನದ ಸ್ಥಳ ಕೇಳುವುದಿಲ್ಲ.",
+    "ഇത് ഒരു മാതൃകാ ക്രമീകരണമാണ്. അടയാളങ്ങൾ യഥാർത്ഥ ദാതാക്കളെയോ വിലാസങ്ങളെയോ കാണിക്കുന്നില്ല. ഉപകരണത്തിന്റെ സ്ഥാനം ആവശ്യപ്പെടുന്നില്ല."
+  ],
+
+  trackingKicker: [
+    "FOLLOW EACH RESCUE", "ప్రతి రెస్క్యూను అనుసరించండి", "हर बचाव का सफ़र देखें",
+    "ஒவ்வொரு மீட்பையும் பின்தொடருங்கள்", "ಪ್ರತಿ ರಕ್ಷಣೆಯನ್ನು ಅನುಸರಿಸಿ", "ഓരോ രക്ഷാപ്രവർത്തനവും പിന്തുടരുക"
+  ],
+
+  trackingTitle: [
+    "From listed to delivered.", "జాబితా నుంచి అందజేత వరకు.", "सूची से पहुँचाने तक।",
+    "பட்டியலிலிருந்து வழங்கும் வரை.", "ಪಟ್ಟಿಯಿಂದ ವಿತರಣೆವರೆಗೆ.", "പട്ടികയിൽ നിന്ന് വിതരണത്തിലേക്ക്."
+  ],
+
+  trackingDescription: [
+    "Each reserved quantity has its own journey. Advance it one stage at a time.",
+    "ఎంచుకున్న ప్రతి పరిమాణానికి ప్రత్యేక ప్రయాణం ఉంటుంది. ఒక్కో దశగా ముందుకు వెళ్లండి.",
+    "हर आरक्षित मात्रा का अपना सफ़र है। एक बार में एक चरण आगे बढ़ाएँ।",
+    "ஒவ்வொரு முன்பதிவு அளவுக்கும் தனிப் பயணம் உண்டு. ஒரு நேரத்தில் ஒரு படி நகர்த்துங்கள்.",
+    "ಪ್ರತಿ ಕಾಯ್ದಿರಿಸಿದ ಪ್ರಮಾಣಕ್ಕೆ ಪ್ರತ್ಯೇಕ ಪ್ರಯಾಣವಿದೆ. ಒಂದೊಂದು ಹಂತವಾಗಿ ಮುಂದುವರಿಸಿ.",
+    "തിരഞ്ഞെടുത്ത ഓരോ അളവിനും സ്വന്തം യാത്രയുണ്ട്. ഓരോ ഘട്ടമായി മുന്നോട്ട് പോകുക."
+  ],
+
+  trackingNote: [
+    "Status buttons simulate a rescue. They do not verify a real collection or delivery.",
+    "స్థితి బటన్లు నమూనా చర్యలు మాత్రమే. నిజమైన సేకరణ లేదా అందజేతను నిర్ధారించవు.",
+    "स्थिति बटन केवल नमूना हैं। वे असली संग्रह या डिलीवरी की पुष्टि नहीं करते।",
+    "நிலை பொத்தான்கள் மாதிரி நடவடிக்கைகள். உண்மையான சேகரிப்பையோ வழங்கலையோ உறுதி செய்யாது.",
+    "ಸ್ಥಿತಿ ಗುಂಡಿಗಳು ಮಾದರಿ ಕ್ರಮಗಳು. ನೈಜ ಸಂಗ್ರಹಣೆ ಅಥವಾ ವಿತರಣೆ ದೃಢಪಡಿಸುವುದಿಲ್ಲ.",
+    "സ്ഥിതി ബട്ടണുകൾ മാതൃകാ നടപടികളാണ്. യഥാർത്ഥ ശേഖരണമോ വിതരണമോ സ്ഥിരീകരിക്കുന്നില്ല."
+  ],
+
+  allStages: [
+    "All stages", "అన్ని దశలు", "सभी चरण",
+    "அனைத்து படிகள்", "ಎಲ್ಲಾ ಹಂತಗಳು", "എല്ലാ ഘട്ടങ്ങളും"
+  ],
+
+  listed: [
+    "Listed", "జాబితాలో ఉంది", "सूचीबद्ध",
+    "பட்டியலிடப்பட்டது", "ಪಟ್ಟಿಮಾಡಲಾಗಿದೆ", "പട്ടികപ്പെടുത്തി"
+  ],
+
+  reserved: [
+    "Reserved", "ఎంచుకున్నారు", "आरक्षित",
+    "முன்பதிவு செய்யப்பட்டது", "ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ", "തിരഞ്ഞെടുത്തു"
+  ],
+
+  collected: [
+    "Collected", "సేకరించారు", "एकत्र किया गया",
+    "சேகரிக்கப்பட்டது", "ಸಂಗ್ರಹಿಸಲಾಗಿದೆ", "ശേഖരിച്ചു"
+  ],
+
+  delivered: [
+    "Delivered", "అందించారు", "पहुँचाया गया",
+    "வழங்கப்பட்டது", "ತಲುಪಿಸಲಾಗಿದೆ", "വിതരണം ചെയ്തു"
+  ],
+
+  howKicker: [
+    "A SIMPLE HANDOFF", "సులభమైన అందజేత", "एक आसान प्रक्रिया",
+    "எளிய ஒப்படைப்பு", "ಸರಳ ಹಸ್ತಾಂತರ", "ലളിതമായ കൈമാറ്റം"
+  ],
+
+  howTitle: [
+    "Share the details. Share the food.",
+    "వివరాలు పంచండి. ఆహారం పంచండి.",
+    "जानकारी साझा करें। भोजन बाँटें।",
+    "விவரங்களைப் பகிருங்கள். உணவைப் பகிருங்கள்.",
+    "ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ. ಆಹಾರ ಹಂಚಿಕೊಳ್ಳಿ.",
+    "വിവരങ്ങൾ പങ്കിടുക. ഭക്ഷണം പങ്കിടുക."
+  ],
+
+  stepOne: [
+    "List the extra food.", "అదనపు ఆహారం జోడించండి.", "अतिरिक्त भोजन सूचीबद्ध करें।",
+    "கூடுதல் உணவைப் பட்டியலிடுங்கள்.", "ಹೆಚ್ಚುವರಿ ಆಹಾರ ಪಟ್ಟಿಮಾಡಿ.", "അധിക ഭക്ഷണം പട്ടികപ്പെടുത്തുക."
+  ],
+
+  stepOneText: [
+    "Add the meal, quantity, source, ingredients, and sample area.",
+    "భోజనం, పరిమాణం, వనరు, పదార్థాలు, నమూనా ప్రాంతం ఇవ్వండి.",
+    "भोजन, मात्रा, स्रोत, सामग्री और नमूना क्षेत्र जोड़ें।",
+    "உணவு, அளவு, மூலம், பொருட்கள் மற்றும் மாதிரிப் பகுதியைச் சேருங்கள்.",
+    "ಊಟ, ಪ್ರಮಾಣ, ಮೂಲ, ಪದಾರ್ಥಗಳು ಮತ್ತು ಮಾದರಿ ಪ್ರದೇಶ ಸೇರಿಸಿ.",
+    "ഭക്ഷണം, അളവ്, ഉറവിടം, ചേരുവകൾ, മാതൃകാ പ്രദേശം എന്നിവ ചേർക്കുക."
+  ],
+
+  stepTwo: [
+    "Reserve a quantity.", "పరిమాణం ఎంచుకోండి.", "मात्रा आरक्षित करें।",
+    "ஒரு அளவை முன்பதிவு செய்யுங்கள்.", "ಪ್ರಮಾಣ ಕಾಯ್ದಿರಿಸಿ.", "ഒരു അളവ് തിരഞ്ഞെടുക്കുക."
+  ],
+
+  stepTwoText: [
+    "Choose the portions your group can collect. Leave the rest available for others.",
+    "మీ బృందం తీసుకెళ్లగల భాగాలు ఎంచుకోండి. మిగిలినవి ఇతరులకు అందుబాటులో ఉంటాయి.",
+    "आपका समूह जितने हिस्से ले सकता है उतने चुनें। बाकी दूसरों के लिए उपलब्ध रहें।",
+    "உங்கள் குழு எடுத்துச் செல்லக்கூடிய பங்குகளைத் தேர்ந்தெடுங்கள். மீதியை மற்றவர்களுக்காக விடுங்கள்.",
+    "ನಿಮ್ಮ ಗುಂಪು ಸಂಗ್ರಹಿಸಬಹುದಾದ ಭಾಗಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಉಳಿದವು ಇತರರಿಗೆ ಲಭ್ಯವಿರಲಿ.",
+    "നിങ്ങളുടെ സംഘത്തിന് ശേഖരിക്കാവുന്ന ഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക. ബാക്കി മറ്റുള്ളവർക്ക് ലഭ്യമാകട്ടെ."
+  ],
+
+  stepThree: [
+    "Track the handoff.", "అందజేతను ట్రాక్ చేయండి.", "हस्तांतरण का सफ़र देखें।",
+    "ஒப்படைப்பைக் கண்காணிக்கவும்.", "ಹಸ್ತಾಂತರವನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.", "കൈമാറ്റം പിന്തുടരുക."
+  ],
+
+  stepThreeText: [
+    "Move the demo rescue from Reserved to Collected, then Delivered.",
+    "నమూనా రెస్క్యూను ఎంచుకున్న దశ నుంచి సేకరణ, తర్వాత అందజేతకు మార్చండి.",
+    "नमूना बचाव को आरक्षित से एकत्र किया गया, फिर पहुँचाया गया में बदलें।",
+    "மாதிரி மீட்பை முன்பதிவிலிருந்து சேகரிப்பு, பின்னர் வழங்கலுக்கு நகர்த்துங்கள்.",
+    "ಮಾದರಿ ರಕ್ಷಣೆಯನ್ನು ಕಾಯ್ದಿರಿಸುವಿಕೆಯಿಂದ ಸಂಗ್ರಹಣೆ, ನಂತರ ವಿತರಣೆಗೆ ಸಾಗಿಸಿ.",
+    "മാതൃകാ രക്ഷാപ്രവർത്തനത്തെ തിരഞ്ഞെടുപ്പിൽ നിന്ന് ശേഖരണത്തിലേക്കും തുടർന്ന് വിതരണത്തിലേക്കും മാറ്റുക."
+  ],
+
+  closingKicker: [
+    "GOOD FOOD DESERVES ANOTHER CHAPTER.",
+    "మంచి ఆహారానికి మరో అవకాశం.",
+    "अच्छे भोजन को एक और मौका दें।",
+    "நல்ல உணவுக்கு இன்னொரு வாய்ப்பு.",
+    "ಒಳ್ಳೆಯ ಆಹಾರಕ್ಕೆ ಮತ್ತೊಂದು ಅವಕಾಶ.",
+    "നല്ല ഭക്ഷണത്തിന് മറ്റൊരു അവസരം."
+  ],
+
+  closingOne: [
+    "A little extra.", "కొంచెం అదనం.", "थोड़ा अतिरिक्त।",
+    "சிறிது கூடுதல்.", "ಸ್ವಲ್ಪ ಹೆಚ್ಚುವರಿ.", "അൽപ്പം അധികം."
+  ],
+
+  closingTwo: [
+    "A lot to share.", "పంచుకోవడానికి ఎంతో ఉంది.", "बाँटने को बहुत कुछ।",
+    "பகிர்வதற்கு நிறைய.", "ಹಂಚಿಕೊಳ್ಳಲು ಬಹಳಷ್ಟು.", "പങ്കിടാൻ ഒരുപാട്."
+  ],
+
+  footer: [
+    "Student project prototype · Sample data · Photos: Unsplash",
+    "విద్యార్థి ప్రాజెక్ట్ నమూనా · నమూనా సమాచారం · ఫోటోలు: Unsplash",
+    "छात्र परियोजना का नमूना · नमूना डेटा · तस्वीरें: Unsplash",
+    "மாணவர் திட்ட மாதிரி · மாதிரி தரவு · படங்கள்: Unsplash",
+    "ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆಯ ಮಾದರಿ · ಮಾದರಿ ಮಾಹಿತಿ · ಚಿತ್ರಗಳು: Unsplash",
+    "വിദ്യാർത്ഥി പദ്ധതിയുടെ മാതൃക · മാതൃകാ വിവരങ്ങൾ · ചിത്രങ്ങൾ: Unsplash"
+  ],
+
+  pause: [
+    "Pause animations", "యానిమేషన్లు ఆపండి", "एनिमेशन रोकें",
+    "அசைவுகளை நிறுத்துங்கள்", "ಅನಿಮೇಷನ್ ನಿಲ್ಲಿಸಿ", "ആനിമേഷനുകൾ നിർത്തുക"
+  ],
+
+  resume: [
+    "Resume animations", "యానిమేషన్లు కొనసాగించండి", "एनिमेशन चलाएँ",
+    "அசைவுகளைத் தொடருங்கள்", "ಅನಿಮೇಷನ್ ಮುಂದುವರಿಸಿ", "ആനിമേഷനുകൾ തുടരുക"
+  ],
+
+  reset: [
+    "Reset demo", "నమూనా రీసెట్", "नमूना रीसेट करें",
+    "மாதிரியை மீட்டமைக்கவும்", "ಮಾದರಿಯನ್ನು ಮರುಹೊಂದಿಸಿ", "മാതൃക പുനഃസജ്ജമാക്കുക"
+  ],
+
+  formTitle: [
+    "Share a little extra.", "కొంచెం అదనం పంచండి.", "थोड़ा अतिरिक्त बाँटें।",
+    "சிறிது கூடுதலைப் பகிருங்கள்.", "ಸ್ವಲ್ಪ ಹೆಚ್ಚುವರಿಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.", "അൽപ്പം അധികം പങ്കിടുക."
+  ],
+
+  formNote: [
+    "Use fictional details. Do not enter private contact information. Your own food names and ingredients stay as entered.",
+    "కల్పిత వివరాలు ఇవ్వండి. వ్యక్తిగత సమాచారం ఇవ్వవద్దు. మీ ఆహార పేర్లు, పదార్థాలు మీరు ఇచ్చినట్లే ఉంటాయి.",
+    "काल्पनिक जानकारी भरें। निजी संपर्क जानकारी न दें। आपके भोजन के नाम और सामग्री जैसे लिखे हैं वैसे रहेंगे।",
+    "கற்பனை விவரங்களைப் பயன்படுத்துங்கள். தனிப்பட்ட தகவல் வேண்டாம். உங்கள் உணவுப் பெயர்களும் பொருட்களும் எழுதியபடியே இருக்கும்.",
+    "ಕಾಲ್ಪನಿಕ ವಿವರಗಳನ್ನು ಬಳಸಿ. ಖಾಸಗಿ ಮಾಹಿತಿ ನೀಡಬೇಡಿ. ನಿಮ್ಮ ಆಹಾರದ ಹೆಸರು ಮತ್ತು ಪದಾರ್ಥಗಳು ಬರೆದಂತೆಯೇ ಇರುತ್ತವೆ.",
+    "സാങ്കൽപ്പിക വിവരങ്ങൾ നൽകുക. സ്വകാര്യ വിവരങ്ങൾ വേണ്ട. നിങ്ങളുടെ ഭക്ഷണപ്പേരും ചേരുവകളും നൽകിയതുപോലെ തുടരും."
+  ],
+
+  mealName: [
+    "Meal name", "వంటకం పేరు", "भोजन का नाम",
+    "உணவின் பெயர்", "ಊಟದ ಹೆಸರು", "ഭക്ഷണത്തിന്റെ പേര്"
+  ],
+
+  portionsLabel: [
+    "Portions", "భాగాలు", "हिस्से", "பங்குகள்", "ಭಾಗಗಳು", "ഭാഗങ്ങൾ"
+  ],
+
+  sourceLabel: [
+    "Food source", "ఆహార వనరు", "भोजन का स्रोत",
+    "உணவின் மூலம்", "ಆಹಾರದ ಮೂಲ", "ഭക്ഷണത്തിന്റെ ഉറവിടം"
+  ],
+
+  cityLabel: [
+    "Sample city", "నమూనా నగరం", "नमूना शहर",
+    "மாதிரி நகரம்", "ಮಾದರಿ ನಗರ", "മാതൃകാ നഗരം"
+  ],
+
+  ingredientsLabel: [
+    "Ingredients and allergens", "పదార్థాలు, అలెర్జీ వివరాలు", "सामग्री और एलर्जी की जानकारी",
+    "பொருட்கள் மற்றும் ஒவ்வாமைத் தகவல்", "ಪದಾರ್ಥಗಳು ಮತ್ತು ಅಲರ್ಜಿ ಮಾಹಿತಿ", "ചേരുവകളും അലർജി വിവരങ്ങളും"
+  ],
+
+  addListing: [
+    "Add sample listing", "నమూనా జోడించండి", "नमूना सूची जोड़ें",
+    "மாதிரிப் பட்டியலைச் சேர்க்கவும்", "ಮಾದರಿ ಪಟ್ಟಿಯನ್ನು ಸೇರಿಸಿ", "മാതൃകാ പട്ടിക ചേർക്കുക"
+  ],
+
+  reserveQuantity: [
+    "Portions to reserve", "ఎంచుకునే భాగాలు", "कितने हिस्से चुनेंगे",
+    "முன்பதிவு செய்யும் பங்குகள்", "ಕಾಯ್ದಿರಿಸುವ ಭಾಗಗಳು", "തിരഞ്ഞെടുക്കേണ്ട ഭാഗങ്ങൾ"
+  ],
+
+  reserveNote: [
+    "This reserves a sample quantity in your browser only. No real pickup is arranged.",
+    "ఇది మీ బ్రౌజర్‌లో నమూనా పరిమాణాన్ని మాత్రమే ఎంచుకుంటుంది. నిజమైన పికప్ ఏర్పాటు లేదు.",
+    "यह केवल आपके ब्राउज़र में नमूना मात्रा आरक्षित करता है। असली पिकअप की व्यवस्था नहीं होती।",
+    "இது உலாவியில் மாதிரி அளவை மட்டுமே முன்பதிவு செய்கிறது. உண்மையான சேகரிப்பு ஏற்பாடு இல்லை.",
+    "ಇದು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾದರಿ ಪ್ರಮಾಣವನ್ನು ಮಾತ್ರ ಕಾಯ್ದಿರಿಸುತ್ತದೆ. ನೈಜ ಸಂಗ್ರಹಣೆ ವ್ಯವಸ್ಥೆಯಿಲ್ಲ.",
+    "ഇത് ബ്രൗസറിൽ മാതൃകാ അളവ് മാത്രമാണ് തിരഞ്ഞെടുക്കുന്നത്. യഥാർത്ഥ ശേഖരണം ക്രമീകരിക്കില്ല."
+  ],
+
+  reserveAction: [
+    "Reserve sample portions", "నమూనా భాగాలు ఎంచుకోండి", "नमूना हिस्से चुनें",
+    "மாதிரிப் பங்குகளை முன்பதிவு செய்க", "ಮಾದರಿ ಭಾಗಗಳನ್ನು ಕಾಯ್ದಿರಿಸಿ", "മാതൃകാ ഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക"
+  ],
+
+  available: [
+    "{n} portions available", "{n} భాగాలు అందుబాటులో ఉన్నాయి", "{n} हिस्से उपलब्ध",
+    "{n} பங்குகள் கிடைக்கின்றன", "{n} ಭಾಗಗಳು ಲಭ್ಯ", "{n} ഭാഗങ്ങൾ ലഭ്യമാണ്"
+  ],
+
+  view: [
+    "View meal ↗", "భోజనం చూడండి ↗", "भोजन देखें ↗",
+    "உணவைப் பாருங்கள் ↗", "ಊಟವನ್ನು ನೋಡಿ ↗", "ഭക്ഷണം കാണുക ↗"
+  ],
+
+  full: [
+    "Fully reserved", "అన్నీ ఎంచుకున్నారు", "सभी हिस्से चुने गए",
+    "முழுவதும் முன்பதிவு செய்யப்பட்டது", "ಎಲ್ಲಾ ಭಾಗಗಳು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ", "എല്ലാ ഭാഗങ്ങളും തിരഞ്ഞെടുത്തു"
+  ],
+
+  empty: [
+    "No sample entries in this view yet.",
+    "ఈ విభాగంలో ఇంకా నమూనా వివరాలు లేవు.",
+    "इस दृश्य में अभी कोई नमूना प्रविष्टि नहीं है।",
+    "இந்தப் பகுதியில் இன்னும் மாதிரிப் பதிவுகள் இல்லை.",
+    "ಈ ವಿಭಾಗದಲ್ಲಿ ಇನ್ನೂ ಮಾದರಿ ದಾಖಲೆಗಳಿಲ್ಲ.",
+    "ഈ വിഭാഗത്തിൽ ഇതുവരെ മാതൃകാ രേഖകളില്ല."
+  ],
+
+  demo: [
+    "Demo", "నమూనా", "नमूना", "மாதிரி", "ಮಾದರಿ", "മാതൃക"
+  ],
+
+  collectAction: [
+    "Mark collected", "సేకరించినట్లు గుర్తించండి", "एकत्र किया गया चिह्नित करें",
+    "சேகரித்ததாகக் குறிக்கவும்", "ಸಂಗ್ರಹಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ", "ശേഖരിച്ചതായി അടയാളപ്പെടുത്തുക"
+  ],
+
+  deliverAction: [
+    "Mark delivered", "అందించినట్లు గుర్తించండి", "पहुँचाया गया चिह्नित करें",
+    "வழங்கியதாகக் குறிக்கவும்", "ತಲುಪಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ", "വിതരണം ചെയ്തതായി അടയാളപ്പെടുത്തുക"
+  ],
+
+  complete: [
+    "Rescue completed in demo", "నమూనా రెస్క్యూ పూర్తయింది", "नमूने में बचाव पूरा हुआ",
+    "மாதிரியில் மீட்பு முடிந்தது", "ಮಾದರಿಯಲ್ಲಿ ರಕ್ಷಣೆ ಪೂರ್ಣಗೊಂಡಿದೆ", "മാതൃകയിൽ രക്ഷാപ്രവർത്തനം പൂർത്തിയായി"
+  ],
+
+  addedMessage: [
+    "Sample donation added.", "నమూనా విరాళం జోడించబడింది.", "नमूना दान जोड़ा गया।",
+    "மாதிரி நன்கொடை சேர்க்கப்பட்டது.", "ಮಾದರಿ ದಾನ ಸೇರಿಸಲಾಗಿದೆ.", "മാതൃകാ സംഭാവന ചേർത്തു."
+  ],
+
+  reservedMessage: [
+    "Sample portions reserved. Track their journey below.",
+    "నమూనా భాగాలు ఎంచుకున్నారు. కింద వాటి ప్రయాణం చూడండి.",
+    "नमूना हिस्से आरक्षित हुए। नीचे उनका सफ़र देखें।",
+    "மாதிரிப் பங்குகள் முன்பதிவு செய்யப்பட்டன. கீழே பயணத்தைக் காணுங்கள்.",
+    "ಮಾದರಿ ಭಾಗಗಳು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ. ಕೆಳಗೆ ಪ್ರಯಾಣ ನೋಡಿ.",
+    "മാതൃകാ ഭാഗങ്ങൾ തിരഞ്ഞെടുത്തു. താഴെ യാത്ര കാണുക."
+  ],
+
+  updatedMessage: [
+    "Demo rescue stage updated.", "నమూనా రెస్క్యూ దశ మార్చబడింది.", "नमूना बचाव का चरण बदला गया।",
+    "மாதிரி மீட்புப் படி மாற்றப்பட்டது.", "ಮಾದರಿ ರಕ್ಷಣೆಯ ಹಂತ ನವೀಕರಿಸಲಾಗಿದೆ.", "മാതൃകാ രക്ഷാ ഘട്ടം പുതുക്കി."
+  ],
+
+  invalidMessage: [
+    "Complete the details and choose a valid quantity.",
+    "వివరాలు పూర్తి చేసి సరైన పరిమాణం ఎంచుకోండి.",
+    "जानकारी पूरी करें और सही मात्रा चुनें।",
+    "விவரங்களை நிரப்பி சரியான அளவைத் தேர்ந்தெடுங்கள்.",
+    "ವಿವರಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ ಸರಿಯಾದ ಪ್ರಮಾಣ ಆಯ್ಕೆಮಾಡಿ.",
+    "വിവരങ്ങൾ പൂർത്തിയാക്കി ശരിയായ അളവ് തിരഞ്ഞെടുക്കുക."
+  ],
+
+  resetMessage: [
+    "Demo reset.", "నమూనా రీసెట్ అయింది.", "नमूना रीसेट हो गया।",
+    "மாதிரி மீட்டமைக்கப்பட்டது.", "ಮಾದರಿ ಮರುಹೊಂದಿಸಲಾಗಿದೆ.", "മാതൃക പുനഃസജ്ജമാക്കി."
+  ],
+
+  storageMessage: [
+    "Changes work for this visit, but browser storage is unavailable.",
+    "ఈసారి మార్పులు పనిచేస్తాయి; బ్రౌజర్‌లో సేవ్ చేయలేము.",
+    "बदलाव इस बार काम करेंगे, लेकिन ब्राउज़र में सेव नहीं हो सकते।",
+    "இந்த முறை மாற்றங்கள் செயல்படும்; உலாவியில் சேமிக்க முடியாது.",
+    "ಈ ಭೇಟಿಯಲ್ಲಿ ಬದಲಾವಣೆಗಳು ಕೆಲಸ ಮಾಡುತ್ತವೆ; ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗುವುದಿಲ್ಲ.",
+    "ഈ സന്ദർശനത്തിൽ മാറ്റങ്ങൾ പ്രവർത്തിക്കും; ബ്രൗസറിൽ സൂക്ഷിക്കാനാവില്ല."
+  ]
+};
+
+/* HERO TEXT */
+
+const SLIDES = [
+  {
+    one: [
+      "Good food.", "మంచి ఆహారం.", "अच्छा भोजन।",
+      "நல்ல உணவு.", "ಒಳ್ಳೆಯ ಆಹಾರ.", "നല്ല ഭക്ഷണം."
+    ],
+    two: [
+      "Better shared.", "పంచుకుంటే మంచిది.", "बाँटने में बेहतर।",
+      "பகிர்ந்தால் சிறப்பு.", "ಹಂಚಿಕೊಂಡರೆ ಇನ್ನೂ ಉತ್ತಮ.", "പങ്കിട്ടാൽ കൂടുതൽ നല്ലത്."
+    ],
+    description: [
+      "Extra food from homes, celebrations, and kitchens. One more table to reach.",
+      "ఇళ్లు, వేడుకలు, వంటశాలల నుంచి అదనపు ఆహారం. మరో భోజన బల్లకు చేరే అవకాశం.",
+      "घरों, समारोहों और रसोई से अतिरिक्त भोजन। एक और मेज़ तक पहुँचने का मौका।",
+      "வீடுகள், கொண்டாட்டங்கள், சமையலறைகளிலிருந்து கூடுதல் உணவு. இன்னொரு மேசையை அடையட்டும்.",
+      "ಮನೆಗಳು, ಸಮಾರಂಭಗಳು, ಅಡುಗೆಮನೆಗಳಿಂದ ಹೆಚ್ಚುವರಿ ಆಹಾರ. ಮತ್ತೊಂದು ಮೇಜು ತಲುಪುವ ಅವಕಾಶ.",
+      "വീടുകൾ, ആഘോഷങ്ങൾ, അടുക്കളകൾ എന്നിവിടങ്ങളിൽ നിന്നുള്ള അധിക ഭക്ഷണം. മറ്റൊരു മേശയിലേക്ക് എത്തട്ടെ."
+    ],
+    caption: [
+      "A little extra goodness.", "కొంచెం అదనపు ఆనందం.", "थोड़ी अतिरिक्त खुशी।",
+      "சிறிது கூடுதல் மகிழ்ச்சி.", "ಸ್ವಲ್ಪ ಹೆಚ್ಚುವರಿ ಸಂತೋಷ.", "അൽപ്പം അധികം സന്തോഷം."
+    ]
+  },
+
+  {
+    one: [
+      "Made today.", "ఈరోజే తయారు.", "आज बना।",
+      "இன்று தயாரானது.", "ಇಂದು ತಯಾರಾಗಿದೆ.", "ഇന്ന് തയ്യാറാക്കിയത്."
+    ],
+    two: [
+      "Shared today.", "ఈరోజే పంచండి.", "आज ही बाँटें।",
+      "இன்றே பகிருங்கள்.", "ಇಂದೇ ಹಂಚಿಕೊಳ್ಳಿ.", "ഇന്നുതന്നെ പങ്കിടുക."
+    ],
+    description: [
+      "Fresh from the kitchen. A little extra can make someone’s day.",
+      "వంటశాల నుంచి తాజాగా. కొంచెం అదనం ఒకరి రోజును అందంగా మార్చవచ్చు.",
+      "रसोई से ताज़ा। थोड़ा अतिरिक्त किसी का दिन बना सकता है।",
+      "சமையலறையிலிருந்து புதிதாக. சிறிது கூடுதல் ஒருவரின் நாளை மகிழ்ச்சியாக்கலாம்.",
+      "ಅಡುಗೆಮನೆಯಿಂದ ತಾಜಾ. ಸ್ವಲ್ಪ ಹೆಚ್ಚುವರಿ ಒಬ್ಬರ ದಿನವನ್ನು ಸುಂದರಗೊಳಿಸಬಹುದು.",
+      "അടുക്കളയിൽ നിന്ന് പുതുതായി. അൽപ്പം അധികം ഒരാളുടെ ദിവസം സന്തോഷകരമാക്കാം."
+    ],
+    caption: [
+      "Fresh from the kitchen.", "వంటశాల నుంచి తాజాగా.", "रसोई से ताज़ा।",
+      "சமையலறையிலிருந்து புதிதாக.", "ಅಡುಗೆಮನೆಯಿಂದ ತಾಜಾ.", "അടുക്കളയിൽ നിന്ന് പുതുതായി."
+    ]
+  },
+
+  {
+    one: [
+      "One meal.", "ఒక భోజనం.", "एक भोजन।",
+      "ஒரு வேளை உணவு.", "ಒಂದು ಊಟ.", "ഒരു നേരത്തെ ഭക്ഷണം."
+    ],
+    two: [
+      "More possibility.", "మరిన్ని అవకాశాలు.", "ज़्यादा संभावनाएँ।",
+      "மேலும் வாய்ப்புகள்.", "ಹೆಚ್ಚಿನ ಸಾಧ್ಯತೆಗಳು.", "കൂടുതൽ സാധ്യതകൾ."
+    ],
+    description: [
+      "A generous bowl. A nearby connection. Something good worth passing on.",
+      "నిండైన పాత్ర. దగ్గరలో ఒక పరిచయం. పంచుకోవడానికి ఒక మంచి అవకాశం.",
+      "एक भरी कटोरी। आसपास का जुड़ाव। आगे बाँटने लायक कुछ अच्छा।",
+      "நிறைவான கிண்ணம். அருகிலுள்ள ஒருவருடன் தொடர்பு. பகிரத் தகுந்த நல்ல உணவு.",
+      "ತುಂಬಿದ ಬಟ್ಟಲು. ಹತ್ತಿರದವರೊಂದಿಗೆ ಸಂಪರ್ಕ. ಹಂಚಿಕೊಳ್ಳಲು ಒಳ್ಳೆಯ ಅವಕಾಶ.",
+      "നിറഞ്ഞ പാത്രം. സമീപത്തുള്ള ഒരാളുമായി ബന്ധം. പങ്കിടാൻ നല്ലൊരു അവസരം."
+    ],
+    caption: [
+      "Another table. Another chance.", "మరో బల్ల. మరో అవకాశం.", "एक और मेज़। एक और मौका।",
+      "இன்னொரு மேசை. இன்னொரு வாய்ப்பு.", "ಮತ್ತೊಂದು ಮೇಜು. ಮತ್ತೊಂದು ಅವಕಾಶ.", "മറ്റൊരു മേശ. മറ്റൊരു അവസരം."
+    ]
+  }
+];
+
+const PHOTOS = [
+  "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1000&q=85&fit=crop",
+  "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1000&q=85&fit=crop",
+  "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1000&q=85&fit=crop"
+];
+
+const SAMPLE_TITLES = [
+  [
+    "Extra food from a home kitchen",
+    "ఇంటి వంట నుంచి అదనపు ఆహారం",
+    "घर की रसोई से अतिरिक्त भोजन",
+    "வீட்டுச் சமையலிலிருந்து கூடுதல் உணவு",
+    "ಮನೆಯ ಅಡುಗೆಯಿಂದ ಹೆಚ್ಚುವರಿ ಆಹಾರ",
+    "വീട്ടിലെ അടുക്കളയിൽ നിന്നുള്ള അധിക ഭക്ഷണം"
+  ],
+  [
+    "Surplus from a wedding celebration",
+    "వివాహ వేడుక నుంచి అదనపు ఆహారం",
+    "शादी के समारोह से अतिरिक्त भोजन",
+    "திருமணக் கொண்டாட்டத்திலிருந்து கூடுதல் உணவு",
+    "ಮದುವೆ ಸಮಾರಂಭದಿಂದ ಹೆಚ್ಚುವರಿ ಆಹಾರ",
+    "വിവാഹ ആഘോഷത്തിൽ നിന്നുള്ള അധിക ഭക്ഷണം"
+  ],
+  [
+    "Fresh from the restaurant kitchen",
+    "రెస్టారెంట్ వంటశాల నుంచి తాజాగా",
+    "रेस्तराँ की रसोई से ताज़ा",
+    "உணவக சமையலறையிலிருந்து புதிதாக",
+    "ರೆಸ್ಟೋರೆಂಟ್ ಅಡುಗೆಮನೆಯಿಂದ ತಾಜಾ",
+    "റെസ്റ്റോറന്റ് അടുക്കളയിൽ നിന്ന് പുതുതായി"
+  ],
+  [
+    "Extra portions from the hostel mess",
+    "హాస్టల్ మెస్ నుంచి అదనపు భాగాలు",
+    "हॉस्टल मेस से अतिरिक्त हिस्से",
+    "விடுதி உணவகத்திலிருந்து கூடுதல் பங்குகள்",
+    "ವಸತಿನಿಲಯದ ಮೆಸ್‌ನಿಂದ ಹೆಚ್ಚುವರಿ ಭಾಗಗಳು",
+    "ഹോസ്റ്റൽ മെസ്സിൽ നിന്നുള്ള അധിക ഭാഗങ്ങൾ"
+  ]
+];
+
+const SAMPLE_INGREDIENTS = [
+  [
+    "Sample: rice, vegetables, tofu, sesame. Contains soy and sesame.",
+    "నమూనా: అన్నం, కూరగాయలు, టోఫు, నువ్వులు. సోయా, నువ్వులు ఉన్నాయి.",
+    "नमूना: चावल, सब्ज़ियाँ, टोफू, तिल। इसमें सोया और तिल हैं।",
+    "மாதிரி: அரிசி, காய்கறிகள், டோஃபு, எள். சோயா மற்றும் எள் உள்ளன.",
+    "ಮಾದರಿ: ಅನ್ನ, ತರಕಾರಿಗಳು, ಟೋಫು, ಎಳ್ಳು. ಸೋಯಾ ಮತ್ತು ಎಳ್ಳು ಇವೆ.",
+    "മാതൃക: ചോറ്, പച്ചക്കറികൾ, ടോഫു, എള്ള്. സോയയും എള്ളും അടങ്ങിയിരിക്കുന്നു."
+  ],
+  [
+    "Sample: vegetable rice, dal, chapatis. Contains wheat and dairy.",
+    "నమూనా: వెజిటబుల్ రైస్, పప్పు, చపాతీలు. గోధుమ, పాల పదార్థాలు ఉన్నాయి.",
+    "नमूना: सब्ज़ी चावल, दाल, चपाती। इसमें गेहूँ और दूध है।",
+    "மாதிரி: காய்கறி சாதம், பருப்பு, சப்பாத்தி. கோதுமை மற்றும் பால் பொருட்கள் உள்ளன.",
+    "ಮಾದರಿ: ತರಕಾರಿ ಅನ್ನ, ದಾಲ್, ಚಪಾತಿ. ಗೋಧಿ ಮತ್ತು ಹಾಲಿನ ಪದಾರ್ಥಗಳಿವೆ.",
+    "മാതൃക: വെജിറ്റബിൾ റൈസ്, പരിപ്പ്, ചപ്പാത്തി. ഗോതമ്പും പാലുൽപ്പന്നങ്ങളും അടങ്ങിയിരിക്കുന്നു."
+  ],
+  [
+    "Sample: wheat flour, tomato, cheese, herbs. Contains gluten and dairy.",
+    "నమూనా: గోధుమ పిండి, టమాటా, చీజ్, ఆకుకూరలు. గ్లూటెన్, పాల పదార్థాలు ఉన్నాయి.",
+    "नमूना: गेहूँ का आटा, टमाटर, चीज़, जड़ी-बूटियाँ। इसमें ग्लूटेन और दूध है।",
+    "மாதிரி: கோதுமை மாவு, தக்காளி, சீஸ், மூலிகைகள். குளூட்டன் மற்றும் பால் பொருட்கள் உள்ளன.",
+    "ಮಾದರಿ: ಗೋಧಿ ಹಿಟ್ಟು, ಟೊಮೇಟೊ, ಚೀಸ್, ಸೊಪ್ಪುಗಳು. ಗ್ಲೂಟನ್ ಮತ್ತು ಹಾಲಿನ ಪದಾರ್ಥಗಳಿವೆ.",
+    "മാതൃക: ഗോതമ്പുപൊടി, തക്കാളി, ചീസ്, സുഗന്ധച്ചെടികൾ. ഗ്ലൂട്ടനും പാലുൽപ്പന്നങ്ങളും അടങ്ങിയിരിക്കുന്നു."
+  ],
+  [
+    "Sample: rice, dal, vegetable curry. Contains mustard.",
+    "నమూనా: అన్నం, పప్పు, కూరగాయల కూర. ఆవాలు ఉన్నాయి.",
+    "नमूना: चावल, दाल, सब्ज़ी। इसमें सरसों है।",
+    "மாதிரி: சாதம், பருப்பு, காய்கறி கறி. கடுகு உள்ளது.",
+    "ಮಾದರಿ: ಅನ್ನ, ದಾಲ್, ತರಕಾರಿ ಪಲ್ಯ. ಸಾಸಿವೆ ಇದೆ.",
+    "മാതൃക: ചോറ്, പരിപ്പ്, പച്ചക്കറി കറി. കടുക് അടങ്ങിയിരിക്കുന്നു."
+  ]
+];
+
+/* APPLICATION STATE */
+
+const $ = selector => document.querySelector(selector);
+
+const SOURCE_NAMES = ["home", "event", "restaurant", "hostel"];
+const CITIES = ["Kakinada", "Rajamahendravaram", "Visakhapatnam"];
+const STAGES = ["listed", "reserved", "collected", "delivered"];
+
+const STORAGE_KEY = "replate-single-file-v1";
+const KG_PER_PORTION = 0.4;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+let language = "en";
+let sourceFilter = "all";
+let selectedDonation = null;
+let selectedMapDonation = null;
+
+let activeSlide = 0;
+let paused = reducedMotion.matches;
+let heroFocused = false;
+
+let slideTimer;
+let toastTimer;
+let slideToken = 0;
+let activeAnimations = [];
+
+let mapZoom = 1;
+let mapPan = 0;
+
+function initialData() {
+  return {
+    donations: [
+      {
+        id: "sample-home",
+        source: "home",
+        city: "Kakinada",
+        portions: 6,
+        sample: 0,
+        photo: 0
+      },
+      {
+        id: "sample-event",
+        source: "event",
+        city: "Rajamahendravaram",
+        portions: 80,
+        sample: 1,
+        photo: 2
+      },
+      {
+        id: "sample-restaurant",
+        source: "restaurant",
+        city: "Visakhapatnam",
+        portions: 18,
+        sample: 2,
+        photo: 1
+      },
+      {
+        id: "sample-hostel",
+        source: "hostel",
+        city: "Kakinada",
+        portions: 35,
+        sample: 3,
+        photo: 0
+      }
+    ],
+    rescues: []
+  };
+}
+
+let data = initialData();
+
+/* SAFE LOCAL RESTORE */
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+  if (
+    saved &&
+    Array.isArray(saved.donations) &&
+    Array.isArray(saved.rescues)
+  ) {
+    const ids = new Set();
+
+    const donations = saved.donations.filter(item => {
+      if (
+        !item ||
+        typeof item.id !== "string" ||
+        ids.has(item.id) ||
+        !SOURCE_NAMES.includes(item.source) ||
+        !CITIES.includes(item.city) ||
+        !Number.isInteger(item.portions) ||
+        item.portions < 1 ||
+        item.portions > 2000
+      ) return false;
+
+      const sampleIsValid =
+        Number.isInteger(item.sample) &&
+        item.sample >= 0 &&
+        item.sample < SAMPLE_TITLES.length;
+
+      const customIsValid =
+        typeof item.title === "string" &&
+        typeof item.ingredients === "string";
+
+      if (!sampleIsValid && !customIsValid) return false;
+
+      ids.add(item.id);
+      return true;
+    });
+
+    const totals = {};
+    const rescueIds = new Set();
+
+    const rescues = saved.rescues.filter(item => {
+      if (
+        !item ||
+        typeof item.id !== "string" ||
+        rescueIds.has(item.id) ||
+        !Number.isInteger(item.quantity) ||
+        item.quantity < 1 ||
+        ![1, 2, 3].includes(item.stage)
+      ) return false;
+
+      const donation = donations.find(
+        entry => entry.id === item.donationId
+      );
+
+      if (!donation) return false;
+
+      const used = totals[donation.id] || 0;
+
+      if (used + item.quantity > donation.portions) return false;
+
+      totals[donation.id] = used + item.quantity;
+      rescueIds.add(item.id);
+
+      return true;
+    });
+
+    if (donations.length) {
+      data = { donations, rescues };
+    }
+  }
+
+  if (saved && LANGUAGES.includes(saved.language)) {
+    language = saved.language;
+  }
+} catch {}
+
+/* HELPERS */
+
+function languageIndex() {
+  return Math.max(0, LANGUAGES.indexOf(language));
+}
+
+function localize(values) {
+  return values[languageIndex()] || values[0];
+}
+
+function t(key, values = {}) {
+  let result = localize(TEXT[key]);
+
+  Object.entries(values).forEach(([name, value]) => {
+    result = result.split("{" + name + "}").join(String(value));
+  });
+
+  return result;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[character]));
+}
+
+function donationTitle(donation) {
+  return Number.isInteger(donation.sample)
+    ? localize(SAMPLE_TITLES[donation.sample])
+    : donation.title;
+}
+
+function donationIngredients(donation) {
+  return Number.isInteger(donation.sample)
+    ? localize(SAMPLE_INGREDIENTS[donation.sample])
+    : donation.ingredients;
+}
+
+function donationPhoto(donation) {
+  const index = Number.isInteger(donation.photo)
+    ? donation.photo
+    : { home: 0, event: 2, restaurant: 1, hostel: 0 }[donation.source];
+
+  return PHOTOS[index] || PHOTOS[0];
+}
+
+function reservedAmount(id) {
+  return data.rescues
+    .filter(rescue => rescue.donationId === id)
+    .reduce((sum, rescue) => sum + rescue.quantity, 0);
+}
+
+function availableAmount(donation) {
+  return Math.max(0, donation.portions - reservedAmount(donation.id));
+}
+
+function stageAmounts(donation) {
+  const amounts = [availableAmount(donation), 0, 0, 0];
+
+  data.rescues
+    .filter(rescue => rescue.donationId === donation.id)
+    .forEach(rescue => {
+      amounts[rescue.stage] += rescue.quantity;
+    });
+
+  return amounts;
+}
+
+function uniqueId(prefix) {
+  return prefix + "-" + Date.now() + "-" +
+    Math.random().toString(36).slice(2, 8);
+}
+
+function notify(message) {
+  $("#toast").textContent = message;
+  $("#toast").classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    $("#toast").classList.remove("show");
+  }, 4500);
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      ...data,
+      language
+    }));
+  } catch {
+    notify(t("storageMessage"));
+  }
+}
+
+/* ANIMATION HELPERS */
+
+function playAnimation(element, frames, options) {
+  if (paused || reducedMotion.matches || !element.animate) return null;
+
+  const animation = element.animate(frames, options);
+
+  activeAnimations.push(animation);
+
+  animation.finished.catch(() => {}).finally(() => {
+    activeAnimations = activeAnimations.filter(
+      item => item !== animation
+    );
+  });
+
+  return animation;
+}
+
+function cancelAnimations() {
+  activeAnimations.forEach(animation => animation.cancel());
+  activeAnimations = [];
+}
+
+function animateHeroText() {
+  [$("#titleOne"), $("#titleTwo")].forEach((element, index) => {
+    playAnimation(element, [
+      {
+        opacity: .3,
+        transform: "translateY(115%) rotate(3deg)"
+      },
+      {
+        opacity: 1,
+        transform: "translateY(0) rotate(0)"
+      }
+    ], {
+      duration: 950,
+      delay: index * 120,
+      easing: "cubic-bezier(.2,.8,.2,1)",
+      fill: "backwards"
+    });
+  });
+
+  playAnimation($("#heroDescription"), [
+    { opacity: 0, transform: "translateY(10px)" },
+    { opacity: 1, transform: "translateY(0)" }
+  ], {
+    duration: 650,
+    delay: 200,
+    easing: "ease-out",
+    fill: "backwards"
+  });
+}
+
+/* HERO CAROUSEL */
+
+PHOTOS.forEach(url => {
+  const image = new Image();
+  image.src = url;
+});
+
+$("#slideDots").innerHTML = SLIDES.map((slide, index) => `
+  <button
+    class="slide-dot ${index === 0 ? "active" : ""}"
+    type="button"
+    data-slide="${index}"
+    aria-pressed="${index === 0}">
+  </button>
+`).join("");
+
+function paintHero() {
+  const slide = SLIDES[activeSlide];
+
+  $("#titleOne").textContent = localize(slide.one);
+  $("#titleTwo").textContent = localize(slide.two);
+  $("#heroDescription").textContent = localize(slide.description);
+  $("#photoCaption").textContent = localize(slide.caption);
+
+  $("#photoNumber").textContent =
+    String(activeSlide + 1).padStart(2, "0");
+
+  $("#slideCount").textContent =
+    String(activeSlide + 1).padStart(2, "0") + " / 03";
+
+  $("#previewImage").src = PHOTOS[(activeSlide + 1) % PHOTOS.length];
+
+  document.querySelectorAll("[data-slide]").forEach(button => {
+    const index = Number(button.dataset.slide);
+    const active = index === activeSlide;
+
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+
+    button.setAttribute(
+      "aria-label",
+      localize(SLIDES[index].one) + " " +
+      localize(SLIDES[index].two)
+    );
+  });
+}
+
+async function showSlide(index) {
+  const token = ++slideToken;
+
+  activeSlide = (index + SLIDES.length) % SLIDES.length;
+
+  cancelAnimations();
+
+  const image = $("#heroImage");
+
+  image.hidden = false;
+  image.src = PHOTOS[activeSlide];
+
+  paintHero();
+
+  try {
+    await image.decode();
+  } catch {}
+
+  if (token !== slideToken) return;
+
+  animateHeroText();
+
+  playAnimation(image, [
+    {
+      opacity: 0,
+      transform: "translateX(12%) scale(1.12) rotate(3deg)"
+    },
+    {
+      opacity: 1,
+      transform: "translateX(0) scale(1) rotate(0)"
+    }
+  ], {
+    duration: 1200,
+    easing: "cubic-bezier(.2,.8,.2,1)"
+  });
+
+  playAnimation($(".photo-caption"), [
+    {
+      opacity: 0,
+      transform: "translateY(25px) rotate(-10deg)"
+    },
+    {
+      opacity: 1,
+      transform: "translateY(0) rotate(-5deg)"
+    }
+  ], {
+    duration: 900,
+    delay: 150,
+    easing: "cubic-bezier(.2,.8,.2,1)",
+    fill: "backwards"
+  });
+
+  scheduleCarousel();
+}
+
+function scheduleCarousel() {
+  clearInterval(slideTimer);
+
+  if (
+    paused ||
+    heroFocused ||
+    document.hidden ||
+    document.querySelector("dialog[open]")
+  ) return;
+
+  slideTimer = setInterval(() => {
+    showSlide(activeSlide + 1);
+  }, 6200);
+}
+
+$("#previousSlide").addEventListener("click", () => {
+  showSlide(activeSlide - 1);
+});
+
+$("#nextSlide").addEventListener("click", () => {
+  showSlide(activeSlide + 1);
+});
+
+$("#slideDots").addEventListener("click", event => {
+  const button = event.target.closest("[data-slide]");
+  if (button) showSlide(Number(button.dataset.slide));
+});
+
+$(".hero").addEventListener("focusin", () => {
+  heroFocused = true;
+  scheduleCarousel();
+});
+
+$(".hero").addEventListener("focusout", event => {
+  if (!$(".hero").contains(event.relatedTarget)) {
+    heroFocused = false;
+    scheduleCarousel();
+  }
+});
+
+document.addEventListener("visibilitychange", scheduleCarousel);
+
+let touchStart = null;
+
+$("#photoFrame").addEventListener("touchstart", event => {
+  touchStart = event.changedTouches[0].clientX;
+}, { passive: true });
+
+$("#photoFrame").addEventListener("touchend", event => {
+  if (touchStart === null) return;
+
+  const distance = touchStart - event.changedTouches[0].clientX;
+
+  if (Math.abs(distance) > 45) {
+    showSlide(activeSlide + (distance > 0 ? 1 : -1));
+  }
+
+  touchStart = null;
+}, { passive: true });
+
+/* IMAGE FALLBACKS */
+
+$("#heroImage").addEventListener("error", event => {
+  event.currentTarget.hidden = true;
+});
+
+$("#heroImage").addEventListener("load", event => {
+  event.currentTarget.hidden = false;
+});
+
+$("#previewImage").addEventListener("error", event => {
+  event.currentTarget.hidden = true;
+});
+
+$("#previewImage").addEventListener("load", event => {
+  event.currentTarget.hidden = false;
+});
+
+/* IMPACT DASHBOARD */
+
+function renderImpact() {
+  const delivered = data.rescues.filter(rescue => rescue.stage === 3);
+
+  const meals = delivered.reduce(
+    (total, rescue) => total + rescue.quantity,
+    0
+  );
+
+  const values = {
+    mealsRescued: meals.toLocaleString(language),
+    foodSaved: (meals * KG_PER_PORTION).toLocaleString(language, {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1
+    }),
+    donationsListed: data.donations.length.toLocaleString(language)
+  };
+
+  Object.entries(values).forEach(([id, value]) => {
+    const element = $("#" + id);
+    const changed = element.textContent !== value;
+
+    element.textContent = value;
+
+    if (changed) {
+      playAnimation(element, [
+        { opacity: .4, transform: "translateY(7px)" },
+        { opacity: 1, transform: "translateY(0)" }
+      ], {
+        duration: 450,
+        easing: "ease-out"
+      });
+    }
+  });
+}
+
+/* FOOD LISTINGS */
+
+function renderFood() {
+  const donations = data.donations.filter(donation =>
+    sourceFilter === "all" || donation.source === sourceFilter
+  );
+
+  $("#foodCards").innerHTML = donations.length
+    ? donations.map(donation => {
+        const available = availableAmount(donation);
+
+        return `
+          <article class="card">
+            <div class="card-image">
+              <img
+                src="${donationPhoto(donation)}"
+                alt=""
+                loading="lazy">
+
+              <span class="card-tag">
+                ${escapeHTML(t(donation.source))}
+                · ${escapeHTML(t("demo"))}
+              </span>
+            </div>
+
+            <div class="card-body">
+              <h3>${escapeHTML(donationTitle(donation))}</h3>
+
+              <p>${escapeHTML(donationIngredients(donation))}</p>
+
+              <div class="card-meta">
+                ${escapeHTML(donation.city)}
+              </div>
+
+              <div class="card-bottom">
+                <small>${escapeHTML(t("available", { n: available }))}</small>
+
+                <button
+                  class="card-button"
+                  type="button"
+                  data-reserve="${escapeHTML(donation.id)}"
+                  ${available === 0 ? "disabled" : ""}>
+                  ${escapeHTML(available === 0 ? t("full") : t("view"))}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("")
+    : `<p class="empty">${escapeHTML(t("empty"))}</p>`;
+}
+
+$("#foodFilters").addEventListener("click", event => {
+  const button = event.target.closest("[data-filter]");
+  if (!button) return;
+
+  sourceFilter = button.dataset.filter;
+
+  document.querySelectorAll("[data-filter]").forEach(item => {
+    const active = item === button;
+    item.classList.toggle("active", active);
+    item.setAttribute("aria-pressed", String(active));
+  });
+
+  renderFood();
+});
+
+/* INTERACTIVE SAMPLE MAP */
+
+function mapPosition(donation, index) {
+  const anchors = {
+    Kakinada: [420, 285],
+    Rajamahendravaram: [170, 140],
+    Visakhapatnam: [520, 100]
+  };
+
+  const anchor = anchors[donation.city] || anchors.Kakinada;
+
+  const offsetX = ((index % 3) - 1) * 31;
+  const offsetY = (Math.floor(index / 3) % 3) * 28;
+
+  return {
+    x: anchor[0] + offsetX,
+    y: anchor[1] + offsetY
+  };
+}
+
+function updateMapTransform() {
+  $("#mapGroup").setAttribute(
+    "transform",
+    `translate(${320 + mapPan} 195) scale(${mapZoom}) translate(-320 -195)`
+  );
+}
+
+function renderMap() {
+  if (
+    !selectedMapDonation ||
+    !data.donations.some(item => item.id === selectedMapDonation)
+  ) {
+    selectedMapDonation = data.donations[0]?.id || null;
+  }
+
+  $("#mapPins").innerHTML = data.donations.map((donation, index) => {
+    const point = mapPosition(donation, index);
+    const selected = donation.id === selectedMapDonation;
+
+    return `
+      <g
+        class="map-pin ${selected ? "selected" : ""}"
+        transform="translate(${point.x} ${point.y})"
+        role="button"
+        tabindex="0"
+        data-map-donation="${escapeHTML(donation.id)}"
+        aria-pressed="${selected}"
+        aria-label="${escapeHTML(donationTitle(donation) + ", " + donation.city)}">
+
+        <circle class="pin-circle" r="16"></circle>
+        <text y="1">${index + 1}</text>
+      </g>
+    `;
+  }).join("");
+
+  updateMapTransform();
+  renderMapDetails();
+}
+
+function renderMapDetails() {
+  const donation = data.donations.find(
+    item => item.id === selectedMapDonation
+  );
+
+  if (!donation) {
+    $("#mapDetails").innerHTML =
+      `<p>${escapeHTML(t("empty"))}</p>`;
+    return;
+  }
+
+  const amounts = stageAmounts(donation);
+  const available = availableAmount(donation);
+
+  $("#mapDetails").innerHTML = `
+    <h3>${escapeHTML(donationTitle(donation))}</h3>
+
+    <p>
+      ${escapeHTML(t(donation.source))}<br>
+      ${escapeHTML(donation.city)}
+    </p>
+
+    <p>${escapeHTML(donationIngredients(donation))}</p>
+
+    <ul>
+      ${STAGES.map((stage, index) => `
+        <li>
+          ${escapeHTML(t(stage))}:
+          ${amounts[index]} ${escapeHTML(t("portionsLabel"))}
+        </li>
+      `).join("")}
+    </ul>
+
+    <button
+      class="button red"
+      type="button"
+      data-reserve="${escapeHTML(donation.id)}"
+      ${available === 0 ? "disabled" : ""}>
+      ${escapeHTML(available === 0 ? t("full") : t("reserveAction"))}
+    </button>
+  `;
+}
+
+function selectMapPin(id) {
+  selectedMapDonation = id;
+  renderMap();
+}
+
+$("#mapSvg").addEventListener("click", event => {
+  const pin = event.target.closest("[data-map-donation]");
+  if (pin) selectMapPin(pin.dataset.mapDonation);
+});
+
+$("#mapSvg").addEventListener("keydown", event => {
+  if (!["Enter", " "].includes(event.key)) return;
+
+  const pin = event.target.closest("[data-map-donation]");
+  if (!pin) return;
+
+  event.preventDefault();
+  selectMapPin(pin.dataset.mapDonation);
+});
+
+$("#zoomIn").addEventListener("click", () => {
+  mapZoom = Math.min(2.5, mapZoom + .2);
+  updateMapTransform();
+});
+
+$("#zoomOut").addEventListener("click", () => {
+  mapZoom = Math.max(.7, mapZoom - .2);
+  updateMapTransform();
+});
+
+$("#panLeft").addEventListener("click", () => {
+  mapPan -= 35;
+  updateMapTransform();
+});
+
+$("#panRight").addEventListener("click", () => {
+  mapPan += 35;
+  updateMapTransform();
+});
+
+$("#resetMap").addEventListener("click", () => {
+  mapZoom = 1;
+  mapPan = 0;
+  updateMapTransform();
+});
+
+/* RESCUE TRACKING */
+
+function timeline(stage) {
+  return `
+    <ol class="timeline">
+      ${STAGES.map((name, index) => `
+        <li
+          class="${index <= stage ? "reached" : ""} ${index === stage ? "current" : ""}"
+          ${index === stage ? 'aria-current="step"' : ""}>
+
+          <span class="timeline-dot">
+            ${index < stage ? "✓" : index + 1}
+          </span>
+
+          <span>${escapeHTML(t(name))}</span>
+        </li>
+      `).join("")}
+    </ol>
+  `;
+}
+
+function renderTracking() {
+  const filter = $("#trackingFilter").value;
+  const rows = [];
+
+  data.donations.forEach(donation => {
+    const available = availableAmount(donation);
+
+    if (available > 0) {
+      rows.push({
+        id: "listed-" + donation.id,
+        donation,
+        quantity: available,
+        stage: 0
+      });
+    }
+
+    data.rescues
+      .filter(rescue => rescue.donationId === donation.id)
+      .forEach(rescue => {
+        rows.push({
+          ...rescue,
+          donation
+        });
+      });
+  });
+
+  const visible = rows.filter(row =>
+    filter === "all" || row.stage === Number(filter)
+  );
+
+  $("#trackingCards").innerHTML = visible.length
+    ? visible.map(row => `
+      <article class="rescue-card">
+        <div class="rescue-top">
+          <div>
+            <h3>${escapeHTML(donationTitle(row.donation))}</h3>
+
+            <p class="rescue-meta">
+              ${row.quantity} ${escapeHTML(t("portionsLabel"))}
+              · ${escapeHTML(row.donation.city)}
+            </p>
+          </div>
+
+          <span class="status-badge ${row.stage === 3 ? "delivered" : ""}">
+            ${escapeHTML(t(STAGES[row.stage]))}
+          </span>
+        </div>
+
+        ${timeline(row.stage)}
+
+        <div class="rescue-bottom">
+          <small>${escapeHTML(t("demo"))}</small>
+
+          ${
+            row.stage === 0
+              ? `
+                <button
+                  class="button red"
+                  type="button"
+                  data-reserve="${escapeHTML(row.donation.id)}">
+                  ${escapeHTML(t("reserveAction"))}
+                </button>
+              `
+              : row.stage < 3
+                ? `
+                  <button
+                    class="button red"
+                    type="button"
+                    data-advance="${escapeHTML(row.id)}"
+                    data-stage="${row.stage}">
+                    ${escapeHTML(t(row.stage === 1 ? "collectAction" : "deliverAction"))}
+                    →
+                  </button>
+                `
+                : `<span class="rescue-meta">✓ ${escapeHTML(t("complete"))}</span>`
+          }
+        </div>
+      </article>
+    `).join("")
+    : `<p class="empty">${escapeHTML(t("empty"))}</p>`;
+}
+
+$("#trackingFilter").addEventListener("change", renderTracking);
+
+$("#trackingCards").addEventListener("click", event => {
+  const button = event.target.closest("[data-advance]");
+  if (!button) return;
+
+  const rescue = data.rescues.find(
+    item => item.id === button.dataset.advance
+  );
+
+  const expectedStage = Number(button.dataset.stage);
+
+  if (
+    !rescue ||
+    rescue.stage !== expectedStage ||
+    rescue.stage >= 3
+  ) return;
+
+  rescue.stage += 1;
+
+  saveData();
+  renderApp();
+
+  notify(t("updatedMessage"));
+});
+
+/* DIALOGS */
+
+const donateDialog = $("#donateDialog");
+const reserveDialog = $("#reserveDialog");
+
+function openDialog(dialog) {
+  dialog.showModal();
+  scheduleCarousel();
+}
+
+document.querySelectorAll("[data-donate]").forEach(button => {
+  button.addEventListener("click", () => {
+    openDialog(donateDialog);
+  });
+});
+
+document.querySelectorAll("dialog").forEach(dialog => {
+  dialog.querySelector("[data-close]").addEventListener("click", () => {
+    dialog.close();
+  });
+
+  dialog.addEventListener("close", scheduleCarousel);
+
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+
+    const box = dialog.getBoundingClientRect();
+
+    if (
+      event.clientX < box.left ||
+      event.clientX > box.right ||
+      event.clientY < box.top ||
+      event.clientY > box.bottom
+    ) {
+      dialog.close();
+    }
+  });
+});
+
+/* ADD DONATION */
+
+$("#donationForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const fields = new FormData(form);
+
+  const title = String(fields.get("title")).trim();
+  const ingredients = String(fields.get("ingredients")).trim();
+  const portions = Number(fields.get("portions"));
+  const source = fields.get("source");
+  const city = fields.get("city");
+
+  if (
+    !title ||
+    !ingredients ||
+    !Number.isInteger(portions) ||
+    portions < 1 ||
+    portions > 2000 ||
+    !SOURCE_NAMES.includes(source) ||
+    !CITIES.includes(city)
+  ) {
+    notify(t("invalidMessage"));
+    return;
+  }
+
+  const donation = {
+    id: uniqueId("donation"),
+    title,
+    ingredients,
+    portions,
+    source,
+    city,
+    photo: {
+      home: 0,
+      event: 2,
+      restaurant: 1,
+      hostel: 0
+    }[source]
+  };
+
+  data.donations.unshift(donation);
+
+  sourceFilter = "all";
+  selectedMapDonation = donation.id;
+
+  document.querySelectorAll("[data-filter]").forEach(button => {
+    const active = button.dataset.filter === "all";
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  saveData();
+  renderApp();
+
+  donateDialog.close();
+  form.reset();
+
+  notify(t("addedMessage"));
+
+  $("#food").scrollIntoView({
+    behavior: paused || reducedMotion.matches ? "instant" : "smooth"
+  });
+});
+
+/* RESERVE A QUANTITY */
+
+function openReservation(id) {
+  const donation = data.donations.find(item => item.id === id);
+  if (!donation) return;
+
+  const available = availableAmount(donation);
+  if (available <= 0) return;
+
+  selectedDonation = id;
+
+  $("#reserveTitle").textContent = donationTitle(donation);
+  $("#reserveIngredients").textContent = donationIngredients(donation);
+  $("#reserveAvailable").textContent =
+    t("available", { n: available });
+
+  $("#quantityInput").max = String(available);
+  $("#quantityInput").value = String(Math.min(5, available));
+
+  openDialog(reserveDialog);
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-reserve]");
+  if (!button || button.disabled) return;
+
+  openReservation(button.dataset.reserve);
+});
+
+$("#reservationForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const donation = data.donations.find(
+    item => item.id === selectedDonation
+  );
+
+  if (!donation) return;
+
+  const quantity = Number($("#quantityInput").value);
+  const available = availableAmount(donation);
+
+  if (
+    !Number.isInteger(quantity) ||
+    quantity < 1 ||
+    quantity > available
+  ) {
+    notify(t("invalidMessage"));
+    return;
+  }
+
+  data.rescues.push({
+    id: uniqueId("rescue"),
+    donationId: donation.id,
+    quantity,
+    stage: 1
+  });
+
+  saveData();
+  renderApp();
+
+  reserveDialog.close();
+
+  notify(t("reservedMessage"));
+
+  $("#tracking").scrollIntoView({
+    behavior: paused || reducedMotion.matches ? "instant" : "smooth"
+  });
+});
+
+/* LANGUAGE SWITCHING */
+
+function translatePage() {
+  document.documentElement.lang = language;
+  $("#language").value = language;
+
+  document.querySelectorAll("[data-t]").forEach(element => {
+    const key = element.dataset.t;
+
+    if (TEXT[key]) {
+      element.textContent = t(key);
+    }
+  });
+
+  paintHero();
+  updateMotionButton();
+}
+
+$("#language").addEventListener("change", event => {
+  language = event.target.value;
+
+  slideToken++;
+  cancelAnimations();
+
+  translatePage();
+  renderApp();
+  saveData();
+  animateHeroText();
+});
+
+/* RENDER APPLICATION */
+
+function renderApp() {
+  renderImpact();
+  renderFood();
+  renderMap();
+  renderTracking();
+}
+
+/* MOTION CONTROL */
+
+function updateMotionButton() {
+  document.body.classList.toggle("paused", paused);
+
+  $("#motionButton").textContent =
+    paused ? t("resume") : t("pause");
+
+  $("#motionButton").setAttribute(
+    "aria-pressed",
+    String(paused)
+  );
+
+  activeAnimations.forEach(animation => {
+    if (paused) animation.pause();
+    else animation.play();
+  });
+
+  scheduleCarousel();
+}
+
+$("#motionButton").addEventListener("click", () => {
+  paused = !paused;
+  updateMotionButton();
+});
+
+reducedMotion.addEventListener("change", event => {
+  paused = event.matches;
+
+  if (event.matches) {
+    cancelAnimations();
+  }
+
+  updateMotionButton();
+});
+
+/* RESET */
+
+$("#resetDemo").addEventListener("click", () => {
+  data = initialData();
+
+  sourceFilter = "all";
+  selectedMapDonation = null;
+
+  $("#trackingFilter").value = "all";
+
+  document.querySelectorAll("[data-filter]").forEach(button => {
+    const active = button.dataset.filter === "all";
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  saveData();
+  renderApp();
+
+  notify(t("resetMessage"));
+});
+
+/* SCROLL ANIMATION */
+
+if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    });
+  }, {
+    threshold: .12
+  });
+
+  document.querySelectorAll("[data-reveal]").forEach(element => {
+    element.classList.add("reveal-hidden");
+    observer.observe(element);
+  });
+}
+
+/* OPENING ANIMATION */
+
+function openingAnimation() {
+  if (paused || reducedMotion.matches) return;
+
+  animateHeroText();
+
+  playAnimation($("#photoFrame"), [
+    {
+      clipPath: "inset(45% 30% 45% 30% round 50%)",
+      transform: "translateY(30px) rotate(4deg)",
+      opacity: .3
+    },
+    {
+      clipPath: "inset(0 0 0 0 round 0)",
+      transform: "translateY(0) rotate(0)",
+      opacity: 1
+    }
+  ], {
+    duration: 1450,
+    easing: "cubic-bezier(.2,.8,.2,1)"
+  });
+
+  playAnimation($(".photo-caption"), [
+    {
+      opacity: 0,
+      transform: "translateY(25px) rotate(-10deg)"
+    },
+    {
+      opacity: 1,
+      transform: "translateY(0) rotate(-5deg)"
+    }
+  ], {
+    duration: 1000,
+    delay: 400,
+    easing: "cubic-bezier(.2,.8,.2,1)",
+    fill: "backwards"
+  });
+
+  playAnimation($(".photo-preview"), [
+    {
+      opacity: 0,
+      transform: "translateY(25px) scale(.7)"
+    },
+    {
+      opacity: 1,
+      transform: "translateY(0) scale(1)"
+    }
+  ], {
+    duration: 1000,
+    delay: 550,
+    easing: "cubic-bezier(.2,.8,.2,1)",
+    fill: "backwards"
+  });
+}
+
+/* START */
+
+translatePage();
+renderApp();
+openingAnimation();
+scheduleCarousel();
+</script>
+
+</body>
+</html>
